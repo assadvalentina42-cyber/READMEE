@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trattoria La Farina</title>
+<meta name="claude:search" content="Sitio de una trattoria de barrio con menú y precios arriba de todo y reserva por WhatsApp en dos toques: se elige el día y la cantidad de personas. La página es un recorrido ilustrado de noche, de la vidriera desde la calle al salón con luces cálidas, la cocina y la mesa servida, unido por un trazo de harina y vapor que se dibuja al bajar. Parecido a la web de un restaurante italiano o una carta digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<script>
+/* ======================================================================
+   DATOS DEL LOCAL — lo único que hay que editar (ver README.md).
+   ====================================================================== */
+const LOCAL = {
+  whatsapp: '5491100000000',            // número con código de país, sin + ni espacios
+  cerrado: [1],                          // días sin servicio: 0 dom, 1 lun … 6 sáb
+  diasAReservar: 8,                      // cuántos días se ofrecen, empezando hoy
+  maxPersonas: 8,                        // el último botón se muestra como "8+"
+  direccion: 'Av. Siempreviva 742, Buenos Aires',
+  horario: 'Mar a dom · 12 a 15:30 y 20 a 00',
+  menu: [
+    { cat: 'Antipasti', items: [
+      ['Burrata con tomates asados', 'Albahaca, oliva y pan de la casa', 12800],
+      ['Vitel toné', 'Peceto fino, salsa de atún y alcaparras', 11500],
+      ['Bruschette x3', 'Tomate, hongos y caponata', 8900] ]},
+    { cat: 'Pasta fresca · hecha hoy', items: [
+      ['Tagliatelle al ragù', 'Ragù de carne cocido seis horas', 16900],
+      ['Sorrentinos de jamón y queso', 'Salsa rosa o fileto', 17500],
+      ['Ravioles de calabaza', 'Manteca, salvia y nuez', 16500],
+      ['Spaghetti cacio e pepe', 'Pecorino y pimienta negra', 15200],
+      ['Ñoquis de papa', 'Pesto de albahaca o bolognesa', 14900] ]},
+    { cat: 'Secondi', items: [
+      ['Milanesa a la napolitana', 'Con papas al horno', 19800],
+      ['Pollo al limón', 'Romero, ajo y verduras asadas', 18200] ]},
+    { cat: 'Dolci y vino', items: [
+      ['Tiramisú', 'Receta de la nonna', 8500],
+      ['Panna cotta', 'Con frutos rojos', 7900],
+      ['Copa de vino de la casa', 'Tinto o blanco', 5500],
+      ['Malbec de la casa, botella', '750 ml', 21000] ]}
+  ]
+};
+</script>
+<style>
+/* VOICE  cálida, de barrio, nocturna: una invitación a pasar.
+   IDEA   la calle de noche: caminás desde la vereda hasta la mesa; un hilo de harina y vapor te lleva.
+   PICTURE cuatro escenas ilustradas en SVG (vidriera, salón, cocina, mesa) que el trazo atraviesa.
+   COLOUR verde botella profundo, luz ámbar de lámpara como apoyo, rojo tomate de acento; harina blanca.
+   TYPE   Fraunces para títulos y nombres de platos, Figtree para el resto. LAYOUT escenas en zigzag, una columna en celu. */
+:root{color-scheme:dark;--bg:#12201a;--bg2:#1a2e24;--ink:#f6efe2;--soft:#c9c2b2;--amber:#f2b544;--red:#d6452b;--paper:#f7f1e4;--pink:#2a1d14;--flour:#fbf6ea}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--red);color:#fff;font:700 16px Figtree,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 8px 24px -10px rgba(214,69,43,.8)}
+.btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;border:1.5px solid rgba(246,239,226,.45);box-shadow:none}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+
+/* cabecera */
+.top{position:sticky;top:0;z-index:20;background:rgba(18,32,26,.82);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(246,239,226,.08)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.logo{font:italic 500 24px Fraunces,serif;text-decoration:none}.logo b{font-style:normal;color:var(--amber)}
+.top nav{display:flex;gap:18px;margin-left:auto}.top nav a{text-decoration:none;color:var(--soft);font-weight:600}.top nav a:hover{color:var(--ink)}
+
+/* recorrido */
+.journey{position:relative;background:linear-gradient(180deg,#0f1b22 0%,#12201a 16%,#1d2a1c 38%,#2b2417 60%,#2e1d16 82%,#1d1310 100%)}
+.trail{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
+.scene{position:relative;padding:clamp(40px,7vw,96px) 0}
+.scene .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.scene.flip .text{order:2}
+.text{position:relative;z-index:3;max-width:34rem}
+.text h2{font-size:clamp(32px,4.4vw,48px);margin:6px 0 14px}
+.text p{color:var(--soft);margin:0 0 12px}
+.kicker{font-weight:600;color:var(--amber)}
+.art{position:relative;z-index:1;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
+.art svg{display:block;width:100%;height:auto}
+.anchor{position:absolute;width:2px;height:2px}
+
+.hero{padding-top:clamp(28px,5vw,64px)}
+.hero h1{font-size:clamp(40px,6.2vw,76px);margin:8px 0 16px}
+.hero h1 em{font-weight:500;color:var(--amber)}
+.hero .lead{font-size:18px;color:var(--soft);max-width:30rem}
+.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 24px;color:var(--soft);font-size:15px}
+.facts span{white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+
+/* menú */
+.menu{position:relative;z-index:3;padding:0 0 clamp(24px,4vw,48px)}
+.card{background:var(--paper);color:#22201b;border-radius:24px;padding:clamp(22px,4vw,48px);box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.card-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:8px}
+.card-head h2{font-size:clamp(32px,4vw,44px);color:#1a2e24}
+.card-head p{margin:0;color:#6b6457;font-size:14px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:10px 0 6px;scrollbar-width:none}
+.cats a{flex:none;padding:8px 14px;border-radius:999px;background:#ebe2cf;text-decoration:none;font-weight:600;font-size:14px;color:#3d3628}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px clamp(24px,4vw,56px)}
+.cat h3{font-size:22px;color:#a2321e;margin:22px 0 6px}
+.dish{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding:10px 0;border-bottom:1px dashed #d8ccb3}
+.dish b{font:500 18px/1.25 Fraunces,serif;color:#1d1b17}
+.dish small{grid-column:1;color:#6b6457;font-size:14px}
+.dish .p{grid-row:1;grid-column:2;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:#1a2e24}
+.fine{margin:16px 0 0;font-size:13px;color:#7a7263}
+
+/* mesa final */
+.close .info{display:grid;gap:4px;margin:16px 0 22px;color:var(--soft)}
+footer{position:relative;z-index:3;padding:28px 0 36px;color:var(--soft);font-size:14px;border-top:1px solid rgba(246,239,226,.08);background:#1d1310}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+/* barra fija en celu */
+.bar{display:none}
+
+/* hoja de reserva */
+dialog{border:0;padding:0;background:transparent;color:#22201b;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(8,12,10,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.sheet{width:min(520px,100vw);background:var(--paper);border-radius:24px;padding:24px 22px calc(22px + env(safe-area-inset-bottom));box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.sheet header{display:flex;align-items:start;justify-content:space-between;gap:12px}
+.sheet h2{font-size:30px;color:#1a2e24}
+.sheet .x{width:44px;height:44px;border-radius:50%;border:0;background:#ebe2cf;font-size:22px;cursor:pointer;color:#3d3628}
+.step{margin:18px 0 8px;font-weight:700;color:#3d3628}
+.step span{font-weight:400;color:#7a7263}
+.days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory;scrollbar-width:thin}
+.day{flex:none;scroll-snap-align:start;width:72px;min-height:68px;border-radius:16px;border:1.5px solid #d8ccb3;background:#fff;font:600 13px Figtree,sans-serif;color:#3d3628;cursor:pointer;display:grid;place-content:center;gap:2px}
+.day b{font:700 20px Fraunces,serif}
+.day[aria-pressed=true]{background:#1a2e24;border-color:#1a2e24;color:#fff}
+.day:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
+.people{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.people a{display:grid;place-items:center;min-height:56px;border-radius:16px;background:#25d366;color:#0b2b17;text-decoration:none;font:700 20px Fraunces,serif}
+.people a:hover{filter:brightness(1.06)}
+.hint{margin:14px 0 0;font-size:14px;color:#6b6457}
+.hint strong{color:#22201b}
+
+/* animaciones de las escenas */
+.glow{animation:flick 3.6s ease-in-out infinite}
+.glow:nth-of-type(2n){animation-delay:-1.3s}.glow:nth-of-type(3n){animation-delay:-2.2s}
+@keyframes flick{0%,100%{opacity:.85}45%{opacity:1}55%{opacity:.7}}
+.steam path{animation:rise 4.5s ease-in-out infinite;transform-box:fill-box;transform-origin:bottom}
+.steam path:nth-child(2){animation-delay:-1.5s}.steam path:nth-child(3){animation-delay:-3s}
+@keyframes rise{0%{opacity:0;transform:translateY(16px) scaleY(.8)}35%{opacity:.75}100%{opacity:0;transform:translateY(-22px) scaleY(1.1)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .top nav,.top .btn{display:none}
+  .scene .wrap{grid-template-columns:minmax(0,1fr)}
+  .scene.flip .text{order:0}
+  .bar{display:flex;gap:10px;position:fixed;z-index:30;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(18,32,26,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(246,239,226,.1)}
+  .bar .btn{flex:1;min-height:52px;font-size:17px}
+  .bar .menu-link{flex:none;width:52px;padding:0}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  dialog{margin:auto 0 0;width:100%}
+  .sheet{width:100%;border-radius:24px 24px 0 0}
+  dialog[open] .sheet{animation:up .28s ease-out}
+}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+@media (max-width:600px){
+  .cols{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-top:20px;padding-bottom:24px}
+  .hero h1{font-size:34px;margin:4px 0 0}
+  .hero .lead,.hero .facts,.hero .actions{display:none}
+  .hero .art{height:210px}
+  .hero .art svg{height:100%}
+  .art{border-radius:20px}
+  .people a{min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .glow,.steam path,dialog[open] .sheet{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio"><b>La</b> Farina</a>
+    <nav aria-label="Secciones"><a href="#menu">Menú</a><a href="#salon">Salón</a><a href="#cocina">Cocina</a><a href="#mesa">Dónde estamos</a></nav>
+    <button class="btn" type="button" data-reservar>Reservar</button>
+  </div>
+</header>
+
+<main class="journey" id="inicio">
+  <svg class="trail" aria-hidden="true">
+    <defs>
+      <filter id="powder" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/>
+        <feDisplacementMap in="SourceGraphic" scale="5"/>
+      </filter>
+      <path id="trail-path" fill="none" stroke-linecap="round"/>
+      <filter id="haze"><feGaussianBlur stdDeviation="9"/></filter>
+      <mask id="drawn" maskUnits="userSpaceOnUse"><path id="trail-mask" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round"/></mask>
+    </defs>
+    <g mask="url(#drawn)">
+      <use href="#trail-path" stroke="#fbf6ea" stroke-width="26" opacity=".14" filter="url(#haze)"/>
+      <use href="#trail-path" stroke="#fbf6ea" stroke-width="3" opacity=".85" filter="url(#powder)"/>
+      <use href="#trail-path" stroke="#fbf6ea" stroke-width="2.6" opacity=".7" stroke-dasharray="0 9" transform="translate(7 3)"/>
+      <use href="#trail-path" stroke="#f2b544" stroke-width="1.6" opacity=".45" stroke-dasharray="0 13" transform="translate(-6 -2)"/>
+    </g>
+    <circle id="trail-head" r="5" fill="#fbf6ea" opacity="0"/>
+  </svg>
+
+  <!-- escena: vidriera desde la calle -->
+  <section class="scene hero" aria-labelledby="t-hero">
+    <div class="wrap">
+      <div class="text">
+        <span class="kicker">Trattoria de barrio · pasta fresca</span>
+        <h1 id="t-hero">La pasta se estira acá, <em>a la vista de la calle.</em></h1>
+        <p class="lead">Asomate a la vidriera: amasamos todas las mañanas y a la noche se prenden las luces del salón.</p>
+        <div class="facts"><span data-horario></span><span data-direccion></span></div>
+        <div class="actions"><button class="btn" type="button" data-reservar>Reservar mesa</button><a class="btn ghost" href="#menu">Ver el menú</a></div>
+      </div>
+      <div class="art">
+        <svg viewBox="0 0 480 380" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Fachada de la trattoria de noche, con toldo rayado y la vidriera iluminada">
+          <defs>
+            <radialGradient id="win" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#ffd98a"/><stop offset=".55" stop-color="#e99a3c"/><stop offset="1" stop-color="#8a4a1c"/></radialGradient>
+            <radialGradient id="bulb" r=".5"><stop offset="0" stop-color="#fff3c4"/><stop offset=".35" stop-color="#ffd27a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb340" stop-opacity="0"/></radialGradient>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1820"/><stop offset="1" stop-color="#1b2a30"/></linearGradient>
+            <pattern id="brick" width="32" height="16" patternUnits="userSpaceOnUse"><rect width="32" height="16" fill="#7a3f27"/><path d="M0 15.5h32M16 0v8M0 8h32M8 8v8M24 8v8" stroke="#5f2f1c" stroke-width="1.2"/></pattern>
+          </defs>
+          <rect width="480" height="380" fill="url(#sky)"/>
+          <circle cx="430" cy="18" r="10" fill="#f6efe2" opacity=".85"/>
+          <rect x="26" y="34" width="428" height="318" fill="url(#brick)"/>
+          <rect x="26" y="34" width="428" height="318" fill="#000" opacity=".12"/>
+          <rect x="44" y="46" width="392" height="48" rx="4" fill="#17301f"/>
+          <text x="240" y="78" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="28" font-style="italic" fill="#f2b544">La Farina</text>
+          <g><path d="M36 104h408l-10 46H46z" fill="#f6efe2"/>
+            <g fill="#d6452b"><path d="M36 104h34l-4 46H46z"/><path d="M104 104h34l-2 46h-30z"/><path d="M172 104h34v46h-34z"/><path d="M240 104h34l2 46h-34z"/><path d="M308 104h34l4 46h-34z"/><path d="M376 104h34l6 46h-34z"/></g>
+            <g fill="#f6efe2"><circle cx="58" cy="150" r="12"/><circle cx="122" cy="150" r="12" fill="#d6452b"/><circle cx="189" cy="150" r="12"/><circle cx="257" cy="150" r="12" fill="#d6452b"/><circle cx="325" cy="150" r="12"/><circle cx="395" cy="150" r="12" fill="#d6452b"/></g>
+            <rect x="36" y="104" width="408" height="8" fill="#000" opacity=".15"/></g>
+          <rect x="52" y="172" width="252" height="160" rx="6" fill="url(#win)" stroke="#2a1a10" stroke-width="9"/>
+          <path d="M60 186 Q178 212 296 186" fill="none" stroke="#5a3418" stroke-width="1.5"/>
+          <g><circle class="glow" cx="92" cy="194" r="14" fill="url(#bulb)"/><circle class="glow" cx="140" cy="202" r="14" fill="url(#bulb)"/><circle class="glow" cx="190" cy="205" r="14" fill="url(#bulb)"/><circle class="glow" cx="240" cy="201" r="14" fill="url(#bulb)"/><circle class="glow" cx="280" cy="192" r="14" fill="url(#bulb)"/></g>
+          <g fill="#4a2410" opacity=".75"><rect x="78" y="282" width="70" height="7" rx="2"/><rect x="84" y="289" width="5" height="34"/><rect x="138" y="289" width="5" height="34"/><rect x="198" y="276" width="78" height="7" rx="2"/><rect x="204" y="283" width="5" height="40"/><rect x="266" y="283" width="5" height="40"/>
+            <circle cx="236" cy="256" r="11"/><path d="M220 276c0-14 32-14 32 0z"/><circle cx="114" cy="262" r="10"/><path d="M99 282c0-13 30-13 30 0z"/></g>
+          <text x="178" y="246" text-anchor="middle" font-family="Fraunces,Georgia,serif" font-size="15" font-style="italic" fill="#fff6dc" opacity=".8">pasta fresca todos los días</text>
+          <rect x="322" y="172" width="104" height="180" fill="#2a1a10"/>
+          <rect x="334" y="184" width="80" height="84" rx="40" fill="url(#win)" opacity=".9"/>
+          <circle cx="404" cy="290" r="4" fill="#f2b544"/>
+          <rect x="44" y="332" width="268" height="18" rx="3" fill="#4a2a17"/>
+          <g fill="#2f5d3a"><circle cx="66" cy="330" r="11"/><circle cx="96" cy="327" r="13"/><circle cx="132" cy="330" r="11"/><circle cx="210" cy="328" r="12"/><circle cx="248" cy="330" r="11"/><circle cx="284" cy="327" r="12"/></g>
+          <g fill="#d6452b"><circle cx="90" cy="320" r="4"/><circle cx="128" cy="324" r="4"/><circle cx="214" cy="320" r="4"/><circle cx="280" cy="319" r="4"/></g>
+          <rect y="352" width="480" height="28" fill="#2b2a2c"/><rect y="352" width="480" height="3" fill="#3d3b3d"/>
+          <g><path d="M440 360l14-74h-44l-14 74" fill="#1a1612"/><rect x="408" y="292" width="40" height="52" rx="2" fill="#243a2c"/>
+            <text x="428" y="312" text-anchor="middle" font-family="Figtree,sans-serif" font-size="9" font-weight="700" fill="#f6efe2">HOY</text><text x="428" y="328" text-anchor="middle" font-family="Fraunces,serif" font-size="10" font-style="italic" fill="#f2b544">ragù</text></g>
+          <ellipse cx="178" cy="368" rx="150" ry="6" fill="#ffc46b" opacity=".18"/>
+        </svg>
+        <span class="anchor" data-anchor style="left:37%;top:58%"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- menú con precios, apenas empieza -->
+  <section class="menu" id="menu" aria-labelledby="t-menu">
+    <div class="wrap">
+      <div class="card">
+        <div class="card-head"><h2 id="t-menu">Menú de hoy</h2><p>Precios finales en pesos · actualizado esta semana</p></div>
+        <nav class="cats" aria-label="Categorías del menú" id="cats"></nav>
+        <div class="cols" id="dishes"></div>
+        <p class="fine">Tenemos opciones sin TACC y vegetarianas: avisanos al reservar. Menú y precios de ejemplo, para reemplazar por los del local.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- escena: salón con luces cálidas -->
+  <section class="scene flip" id="salon" aria-labelledby="t-salon">
+    <div class="wrap">
+      <div class="art reveal">
+        <svg viewBox="0 0 480 360" role="img" aria-label="Salón con guirnalda de lamparitas encendidas, mesas con manteles cuadrillé y estante de vinos">
+          <defs><pattern id="check" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#f6efe2"/><rect width="8" height="8" fill="#c63d27"/><rect x="8" y="8" width="8" height="8" fill="#c63d27"/><rect x="8" width="8" height="8" fill="#e2a596"/><rect y="8" width="8" height="8" fill="#e2a596"/></pattern>
+            <radialGradient id="room" cx=".5" cy=".2" r=".9"><stop offset="0" stop-color="#7a4622"/><stop offset="1" stop-color="#2c1a10"/></radialGradient></defs>
+          <rect width="480" height="360" fill="url(#room)"/>
+          <rect y="236" width="480" height="124" fill="#21150d"/><rect y="236" width="480" height="4" fill="#3a2414"/>
+          <rect x="300" y="96" width="140" height="8" fill="#3b2413"/><rect x="300" y="150" width="140" height="8" fill="#3b2413"/>
+          <g fill="#1f3a26"><rect x="310" y="60" width="12" height="36" rx="4"/><rect x="330" y="56" width="12" height="40" rx="4" fill="#4a1420"/><rect x="350" y="62" width="12" height="34" rx="4"/><rect x="372" y="58" width="12" height="38" rx="4" fill="#4a1420"/><rect x="394" y="60" width="12" height="36" rx="4"/><rect x="414" y="56" width="12" height="40" rx="4"/>
+            <rect x="312" y="114" width="12" height="36" rx="4" fill="#4a1420"/><rect x="334" y="118" width="12" height="32" rx="4"/><rect x="358" y="112" width="12" height="38" rx="4" fill="#4a1420"/><rect x="380" y="116" width="12" height="34" rx="4"/><rect x="404" y="114" width="12" height="36" rx="4" fill="#4a1420"/></g>
+          <rect x="52" y="78" width="96" height="70" rx="3" fill="#e9c98f" stroke="#3b2413" stroke-width="7"/><path d="M60 140l26-30 18 18 14-12 22 24z" fill="#5a7a4a"/><circle cx="126" cy="96" r="8" fill="#fff1c9"/>
+          <path d="M0 34 Q120 92 240 70 T480 40" fill="none" stroke="#1a100a" stroke-width="2"/>
+          <g fill="url(#bulb)"><circle class="glow" cx="48" cy="56" r="26"/><circle class="glow" cx="118" cy="74" r="26"/><circle class="glow" cx="190" cy="76" r="26"/><circle class="glow" cx="262" cy="66" r="26"/><circle class="glow" cx="336" cy="52" r="26"/><circle class="glow" cx="410" cy="44" r="26"/></g>
+          <ellipse cx="240" cy="160" rx="230" ry="120" fill="#ffb54a" opacity=".08"/>
+          <g><ellipse cx="128" cy="262" rx="98" ry="20" fill="#000" opacity=".3"/><path d="M40 222h176l14 40H26z" fill="url(#check)"/><path d="M26 262h204v6H26z" fill="#a8341f"/>
+            <rect x="120" y="198" width="7" height="22" rx="2" fill="#f6efe2"/><circle class="glow" cx="123.5" cy="194" r="12" fill="url(#bulb)"/>
+            <path d="M56 300v-34h18v34M190 300v-34h18v34" fill="none" stroke="#120b07" stroke-width="5"/></g>
+          <g><ellipse cx="360" cy="296" rx="104" ry="20" fill="#000" opacity=".3"/><path d="M270 254h180l16 40H254z" fill="url(#check)"/><path d="M254 294h212v6H254z" fill="#a8341f"/>
+            <path d="M330 234c0-8 4-12 4-22h6c0 10 4 14 4 22v20h-14z" fill="#3a0f18"/><path d="M372 240h12l-2 14h-8z" fill="#f6efe2" opacity=".6"/>
+            <path d="M286 340v-38h18v38M418 340v-38h18v38" fill="none" stroke="#120b07" stroke-width="5"/></g>
+        </svg>
+        <span class="anchor" data-anchor style="left:39.5%;top:21%"></span>
+      </div>
+      <div class="text">
+        <span class="kicker">Adentro</span>
+        <h2 id="t-salon">Un salón chico, con luz de lamparitas</h2>
+        <p>Catorce mesas con mantel cuadrillé, una guirnalda que nunca se apaga y vino servido en copa o en jarra. Se viene a charlar largo.</p>
+        <p>Mesas para dos, para seis o juntamos las que hagan falta para cumpleaños y sobremesas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- escena: cocina -->
+  <section class="scene" id="cocina" aria-labelledby="t-cocina">
+    <div class="wrap">
+      <div class="text">
+        <span class="kicker">La cocina</span>
+        <h2 id="t-cocina">Harina, huevo y una olla que no para de hervir</h2>
+        <p>La masa se hace a mano a la mañana: tagliatelle, sorrentinos y ravioles salen de la mesada a la olla en el momento.</p>
+        <p>Las salsas se cocinan despacio: el ragù arranca antes del mediodía y está listo para la cena.</p>
+      </div>
+      <div class="art reveal">
+        <svg viewBox="0 0 480 360" role="img" aria-label="Cocina con olla humeante sobre el fuego, ollas de cobre colgadas y una mesada con harina y nidos de pasta">
+          <defs><pattern id="tile" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#3a5a48"/><path d="M0 29.5h30M29.5 0v30" stroke="#2c4638" stroke-width="1.5"/></pattern>
+            <linearGradient id="copper" x1="0" x2="1"><stop offset="0" stop-color="#8a4420"/><stop offset=".5" stop-color="#e08a4e"/><stop offset="1" stop-color="#7a3a1a"/></linearGradient>
+            <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9824f"/><stop offset="1" stop-color="#8a5a30"/></linearGradient></defs>
+          <rect width="480" height="360" fill="url(#tile)"/>
+          <rect x="20" y="28" width="440" height="6" rx="3" fill="#1f2e26"/>
+          <g fill="url(#copper)"><circle cx="70" cy="80" r="26"/><circle cx="140" cy="74" r="20"/><circle cx="398" cy="82" r="28"/></g>
+          <g stroke="#2a1a10" stroke-width="5" stroke-linecap="round"><path d="M70 34v20M140 34v20M398 34v20"/></g>
+          <rect y="230" width="480" height="130" fill="#2a2420"/><rect y="222" width="480" height="14" fill="#d9cfbf"/>
+          <rect x="250" y="210" width="170" height="14" rx="3" fill="#1a1715"/>
+          <g fill="#4aa3ff" opacity=".9"><path d="M288 210c4-10 8-10 10 0zM312 210c4-12 8-12 10 0zM336 210c4-10 8-10 10 0z"/></g>
+          <g fill="#ffb340" opacity=".9"><path d="M292 210c2-5 4-5 5 0zM316 210c2-6 4-6 5 0zM340 210c2-5 4-5 5 0z"/></g>
+          <path d="M262 132h136v68a12 12 0 0 1-12 12H274a12 12 0 0 1-12-12z" fill="#b8bec2"/><path d="M262 132h136v14H262z" fill="#e2e6e8"/><rect x="250" y="128" width="160" height="10" rx="5" fill="#8e969b"/>
+          <path d="M262 150h136" stroke="#000" opacity=".12" stroke-width="6"/>
+          <g class="steam" fill="none" stroke="#fbf6ea" stroke-width="7" stroke-linecap="round" opacity=".8"><path d="M300 118c-14-18 14-28 0-48s10-30 4-46"/><path d="M332 118c-12-20 14-30 2-52s12-26 6-44"/><path d="M362 118c-14-16 12-30 0-48"/></g>
+          <path d="M28 250h190l8 54H20z" fill="url(#wood)"/><path d="M20 304h206v8H20z" fill="#5a3a1e"/>
+          <path d="M70 268c10-22 70-22 82 0 6 10-92 12-82 0z" fill="#fbf6ea"/><ellipse cx="111" cy="262" rx="14" ry="6" fill="#f2b544"/>
+          <g fill="#fbf6ea" opacity=".6"><circle cx="50" cy="284" r="2"/><circle cx="160" cy="292" r="2.5"/><circle cx="182" cy="276" r="1.8"/><circle cx="62" cy="296" r="1.6"/></g>
+          <rect x="140" y="282" width="92" height="12" rx="6" fill="#d8b07a" transform="rotate(-8 186 288)"/>
+          <g fill="none" stroke="#f0cf7a" stroke-width="3"><circle cx="440" cy="276" r="18"/><circle cx="440" cy="276" r="11"/><circle cx="440" cy="276" r="4"/><circle cx="400" cy="296" r="16"/><circle cx="400" cy="296" r="9"/></g>
+        </svg>
+        <span class="anchor" data-anchor style="left:66%;top:10%"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- escena: mesa servida -->
+  <section class="scene flip close" id="mesa" aria-labelledby="t-mesa">
+    <div class="wrap">
+      <div class="art reveal">
+        <svg viewBox="0 0 480 360" role="img" aria-label="Mesa servida vista desde arriba: plato de spaghetti, ravioles, copas de vino tinto, pan y una vela">
+          <rect width="480" height="360" fill="#2a1a12"/>
+          <g transform="rotate(-4 240 180)"><rect x="-60" y="-40" width="600" height="440" fill="url(#check)"/></g>
+          <rect width="480" height="360" fill="#2a1408" opacity=".18"/>
+          <g><circle cx="190" cy="186" r="92" fill="#000" opacity=".18"/><circle cx="184" cy="180" r="90" fill="#fbf8f2"/><circle cx="184" cy="180" r="66" fill="#efe8dc"/>
+            <g fill="none" stroke="#efc35a" stroke-width="3.2" stroke-linecap="round"><path d="M150 176c10-30 66-34 72 2s-52 46-66 16 22-44 44-26-6 40-22 26 6-26 16-14"/><path d="M144 186c4-40 76-48 86-8s-40 60-72 44"/><path d="M160 160c24-18 62-10 66 18"/><path d="M150 200c16 24 60 26 76-4"/></g>
+            <path d="M166 176c6-18 38-20 42 0s-36 22-42 0z" fill="#c63d27"/><g fill="#3e8a3e"><ellipse cx="196" cy="166" rx="9" ry="5" transform="rotate(-30 196 166)"/><ellipse cx="206" cy="174" rx="8" ry="4.5" transform="rotate(20 206 174)"/></g>
+            <rect x="80" y="110" width="6" height="120" rx="3" fill="#c9cdd0"/><rect x="290" y="110" width="6" height="120" rx="3" fill="#c9cdd0"/></g>
+          <g><circle cx="384" cy="250" r="58" fill="#fbf8f2"/><circle cx="384" cy="250" r="40" fill="#efe8dc"/><g fill="#f0d79a" stroke="#d9b56a" stroke-width="2"><rect x="362" y="232" width="20" height="20" rx="3"/><rect x="386" y="236" width="20" height="20" rx="3"/><rect x="370" y="256" width="20" height="20" rx="3"/></g><path d="M364 248c10 6 30 6 42-6" stroke="#c88a3a" stroke-width="4" fill="none"/></g>
+          <g><circle cx="368" cy="96" r="30" fill="#fff" opacity=".35"/><circle cx="368" cy="96" r="22" fill="#6a1222"/><circle cx="360" cy="88" r="6" fill="#fff" opacity=".35"/>
+            <circle cx="428" cy="150" r="24" fill="#fff" opacity=".35"/><circle cx="428" cy="150" r="17" fill="#7a1628"/></g>
+          <g><ellipse cx="74" cy="300" rx="62" ry="40" fill="#8a5a30"/><ellipse cx="74" cy="296" rx="52" ry="31" fill="#b07a44"/><g fill="#e9c086"><ellipse cx="60" cy="292" rx="22" ry="12" transform="rotate(-20 60 292)"/><ellipse cx="90" cy="300" rx="20" ry="11" transform="rotate(15 90 300)"/></g></g>
+          <circle class="glow" cx="300" cy="40" r="40" fill="url(#bulb)"/><circle cx="300" cy="40" r="9" fill="#f6efe2"/><circle cx="300" cy="40" r="3" fill="#f2b544"/>
+        </svg>
+        <span class="anchor" data-anchor style="left:38%;top:50%"></span>
+      </div>
+      <div class="text">
+        <span class="kicker">Tu mesa</span>
+        <h2 id="t-mesa">La mesa ya está puesta. Falta que vengas.</h2>
+        <p>Elegí el día y cuántos son: te abrimos WhatsApp con el mensaje listo y te confirmamos el horario ahí.</p>
+        <div class="info"><span data-horario></span><span data-direccion></span></div>
+        <div class="actions"><button class="btn" type="button" data-reservar>Reservar mesa</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span><b>La Farina</b> · trattoria de barrio</span><span data-direccion></span><span>WhatsApp <span data-tel></span></span></div></footer>
+
+<div class="bar" role="region" aria-label="Reservar">
+  <a class="btn ghost menu-link" href="#menu" aria-label="Ver el menú"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg></a>
+  <button class="btn" type="button" data-reservar>Reservar</button>
+</div>
+
+<dialog id="reserva" aria-labelledby="t-reserva">
+  <div class="sheet">
+    <header><h2 id="t-reserva">Reservá en dos toques</h2><button class="x" type="button" data-cerrar aria-label="Cerrar">×</button></header>
+    <p class="step">1 · ¿Qué día? <span id="dia-txt"></span></p>
+    <div class="days" id="days" role="group" aria-label="Día"></div>
+    <p class="step">2 · ¿Cuántos son? <span>se abre WhatsApp</span></p>
+    <div class="people" id="people" role="group" aria-label="Cantidad de personas"></div>
+    <p class="hint">Te respondemos con los horarios libres. Si no se abre, escribinos al <strong data-tel></strong>.</p>
+  </div>
+</dialog>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = (v) => String(v).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const precio = (n) => '$' + n.toLocaleString('es-AR');
+  const slug = (s) => s.toLowerCase().normalize('NFD').replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '');
+
+  /* datos del local en la página */
+  $$('[data-horario]').forEach((e) => (e.textContent = LOCAL.horario));
+  $$('[data-direccion]').forEach((e) => (e.textContent = LOCAL.direccion));
+  const telTxt = '+' + LOCAL.whatsapp.replace(/^(\d{2})(\d)(\d{2})(\d{4})(\d{4})$/, '$1 $2 $3 $4-$5');
+  $$('[data-tel]').forEach((e) => (e.textContent = telTxt));
+
+  /* menú */
+  $('#cats').innerHTML = LOCAL.menu.map((c) => `<a href="#cat-${slug(c.cat)}">${esc(c.cat.split(' · ')[0])}</a>`).join('');
+  $('#dishes').innerHTML = LOCAL.menu.map((c) => `<div class="cat" id="cat-${slug(c.cat)}"><h3>${esc(c.cat)}</h3>${
+    c.items.map(([n, d, p]) => `<div class="dish"><b>${esc(n)}</b><span class="p">${esc(precio(p))}</span><small>${esc(d)}</small></div>`).join('')}</div>`).join('');
+
+  /* reserva: día + personas = mensaje de WhatsApp */
+  const dlg = $('#reserva');
+  const DIAS = ['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'];
+  const largo = new Intl.DateTimeFormat('es-AR', { weekday: 'long', day: 'numeric', month: 'long' });
+  const hoy = new Date(); hoy.setHours(12, 0, 0, 0);
+  const dias = Array.from({ length: LOCAL.diasAReservar }, (_, i) => { const d = new Date(hoy); d.setDate(hoy.getDate() + i); return d; });
+  let elegido = dias.findIndex((d) => !LOCAL.cerrado.includes(d.getDay()));
+
+  $('#days').innerHTML = dias.map((d, i) => {
+    const cerrado = LOCAL.cerrado.includes(d.getDay());
+    const top = i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : DIAS[d.getDay()];
+    return `<button type="button" class="day" data-i="${i}" ${cerrado ? 'disabled aria-label="' + esc(largo.format(d)) + ', cerrado"' : 'aria-label="' + esc(largo.format(d)) + '"'}>${top}<b>${d.getDate()}</b></button>`;
+  }).join('');
+  const personas = Array.from({ length: LOCAL.maxPersonas }, (_, i) => i + 1);
+
+  const pintar = () => {
+    $$('.day').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.i === elegido)));
+    const d = dias[elegido];
+    const cuando = (elegido === 0 ? 'hoy, ' : elegido === 1 ? 'mañana, ' : 'el ') + largo.format(d);
+    $('#dia-txt').textContent = cuando;
+    $('#people').innerHTML = personas.map((n) => {
+      const cuantos = n === LOCAL.maxPersonas ? `${n} o más personas` : n === 1 ? '1 persona' : `${n} personas`;
+      const msj = `¡Hola La Farina! Quiero reservar una mesa para ${cuantos}, ${cuando}. ¿Qué horarios tienen?`;
+      return `<a href="https://wa.me/${esc(LOCAL.whatsapp)}?text=${encodeURIComponent(msj)}" target="_blank" rel="noopener" aria-label="${esc(cuantos)}, reservar por WhatsApp">${n === LOCAL.maxPersonas ? n + '+' : n}</a>`;
+    }).join('');
+  };
+  pintar();
+
+  $('#days').addEventListener('click', (e) => { const b = e.target.closest('.day'); if (!b || b.disabled) return; elegido = +b.dataset.i; pintar(); });
+  $('#people').addEventListener('click', (e) => { if (e.target.closest('a')) setTimeout(() => dlg.close(), 300); });
+  $$('[data-reservar]').forEach((b) => b.addEventListener('click', () => { dlg.showModal(); $('.day[aria-pressed=true]')?.focus(); }));
+  $('[data-cerrar]').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+
+  /* aparición suave de las escenas */
+  const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  $$('.reveal').forEach((el) => io.observe(el));
+
+  /* trazo de harina y vapor que une las escenas */
+  const journey = $('.journey'), trail = $('.trail'), path = $('#trail-path'), mask = $('#trail-mask'), head = $('#trail-head');
+  let total = 0, table = [], shown = 0, target = 0, raf = 0;
+  const build = () => {
+    const box = journey.getBoundingClientRect();
+    const W = box.width;
+    trail.setAttribute('viewBox', `0 0 ${W} ${box.height}`);
+    const pts = $$('[data-anchor]').map((a) => { const r = a.getBoundingClientRect(); return [r.left - box.left, r.top - box.top]; });
+    let d = `M${pts[0][0]} ${pts[0][1]}`;
+    for (let i = 1; i < pts.length; i++) {
+      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], h = y1 - y0, s = i % 2 ? 1 : -1, sw = Math.min(W * .28, 320);
+      d += W < 900
+        ? ` C${W - 10} ${y0 + h * .2} ${W - 10} ${y1 - h * .3} ${x1} ${y1}`
+        : ` C${x0 + s * sw} ${y0 + h * .38} ${x1 - s * sw} ${y1 - h * .42} ${x1} ${y1}`;
+    }
+    path.setAttribute('d', d); mask.setAttribute('d', d);
+    total = path.getTotalLength();
+    mask.style.strokeDasharray = `${total} ${total}`;
+    table = []; let maxY = -Infinity;
+    for (let i = 0; i <= 300; i++) { const L = total * i / 300; maxY = Math.max(maxY, path.getPointAtLength(L).y); table.push([L, maxY]); }
+    measure(); shown = quiet ? total : Math.min(shown, target); paint();
+  };
+  const measure = () => {
+    if (quiet) { target = total; return; }
+    const y = window.scrollY + innerHeight * .62 - (journey.getBoundingClientRect().top + window.scrollY);
+    const hit = table.find(([, my]) => my >= y);
+    target = hit ? hit[0] : total;
+  };
+  const paint = () => {
+    mask.style.strokeDashoffset = String(total - shown);
+    const p = path.getPointAtLength(Math.max(0, Math.min(total, shown)));
+    head.setAttribute('cx', p.x); head.setAttribute('cy', p.y);
+    head.setAttribute('opacity', shown > 2 && shown < total - 2 ? '.9' : '0');
+  };
+  const tick = () => { shown += (target - shown) * .12; if (Math.abs(target - shown) < .5) shown = target; paint(); raf = shown !== target ? requestAnimationFrame(tick) : 0; };
+  const onScroll = () => { measure(); if (!raf) raf = requestAnimationFrame(tick); };
+  addEventListener('scroll', onScroll, { passive: true });
+  const ro = new ResizeObserver(() => build()); ro.observe(journey);
+  addEventListener('load', build);
+}
+</script>
+</body>
+</html>
