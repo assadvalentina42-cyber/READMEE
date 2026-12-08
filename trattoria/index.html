@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Trattoria La Farina</title>
-<meta name="claude:search" content="Sitio de una trattoria de barrio con menú y precios arriba de todo y reserva por WhatsApp en dos toques: se elige el día y la cantidad de personas. La página es un recorrido ilustrado de noche, de la vidriera desde la calle al salón con luces cálidas, la cocina y la mesa servida, unido por un trazo de harina y vapor que se dibuja al bajar. Parecido a la web de un restaurante italiano o una carta digital.">
+<meta name="claude:search" content="Sitio de una trattoria de barrio con recorrido cinematográfico: al bajar, la cámara avanza desde la vidriera de noche al salón con lamparitas, la cocina con pasta fresca y la mesa servida, unidas por un hilo de harina y vapor. El menú con precios y la reserva por WhatsApp (día y personas) están a un toque, y el recorrido se puede saltear. Parecido a la web de un restaurante italiano.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
@@ -41,18 +41,21 @@ const LOCAL = {
   ]
 };
 </script>
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('live')</script>
 <style>
 /* VOICE  cálida, de barrio, nocturna: una invitación a pasar.
-   IDEA   la calle de noche: caminás desde la vereda hasta la mesa; un hilo de harina y vapor te lleva.
-   PICTURE cuatro fotos (vidriera, salón, cocina, mesa) que el trazo de harina atraviesa.
+   IDEA   la calle de noche vista por una cámara: el scroll empuja el plano de la vidriera al salón, la cocina y la mesa.
+   PICTURE las cuatro fotos a pantalla completa; un hilo de harina y vapor (partículas difusas) cruza entre escena y escena.
    COLOUR verde botella profundo, luz ámbar de lámpara como apoyo, rojo tomate de acento; harina blanca.
-   TYPE   Fraunces para títulos y nombres de platos, Figtree para el resto. LAYOUT escenas en zigzag, una columna en celu. */
+   TYPE   Fraunces para títulos y nombres de platos, Figtree para el resto. LAYOUT texto abajo a la izquierda sobre la foto; en celu foto arriba y texto abajo. */
 :root{color-scheme:dark;--bg:#12201a;--bg2:#1a2e24;--ink:#f6efe2;--soft:#c9c2b2;--amber:#f2b544;--red:#d6452b;--paper:#f7f1e4;--pink:#2a1d14;--flour:#fbf6ea}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
 a{color:inherit}
+::selection{background:var(--amber);color:#1a1208}
+html{scrollbar-color:#3f4f45 var(--bg)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:999px;background:var(--red);color:#fff;font:700 16px Figtree,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 8px 24px -10px rgba(214,69,43,.8)}
 .btn:hover{filter:brightness(1.08)}.btn.ghost{background:transparent;border:1.5px solid rgba(246,239,226,.45);box-shadow:none}
@@ -64,32 +67,46 @@ a{color:inherit}
 .logo{font:italic 500 24px Fraunces,serif;text-decoration:none}.logo b{font-style:normal;color:var(--amber)}
 .top nav{display:flex;gap:18px;margin-left:auto}.top nav a{text-decoration:none;color:var(--soft);font-weight:600}.top nav a:hover{color:var(--ink)}
 
-/* recorrido */
-.journey{position:relative;background:linear-gradient(180deg,#0f1b22 0%,#12201a 16%,#1d2a1c 38%,#2b2417 60%,#2e1d16 82%,#1d1310 100%)}
-.trail{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
-.scene{position:relative;padding:clamp(40px,7vw,96px) 0}
-.scene .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.scene.flip .text{order:2}
-.text{position:relative;z-index:3;max-width:34rem}
-.text h2{font-size:clamp(32px,4.4vw,48px);margin:6px 0 14px}
-.text p{color:var(--soft);margin:0 0 12px}
+/* recorrido: una sola escena fija; el scroll mueve la cámara */
+.tour{position:relative;background:var(--bg)}
+.scene{position:relative}
+.layer{position:relative;overflow:hidden;width:100%;aspect-ratio:var(--ar);max-height:74svh;background:#0d1511}
+.cam{position:absolute;inset:0;container-type:inline-size;transform-origin:0 0}
+.cam img{display:block;width:100%;height:100%;object-fit:cover}
+.sign{position:absolute;left:0;right:0;top:11%;transform:translateY(-50%);text-align:center;font:italic 500 6.4cqw/1 Fraunces,Georgia,serif;color:var(--amber);text-shadow:0 2px 16px rgba(0,0,0,.55),0 0 26px rgba(242,181,68,.4)}
+.copy{padding:26px max(5vw,16px) 56px;max-width:46rem}
+.copy h1,.copy h2{font-size:clamp(32px,4.4vw,52px);margin:6px 0 14px}
+.copy h1{font-size:clamp(38px,5vw,66px);margin:8px 0 16px}
+.copy h1 em{font-weight:500;color:var(--amber)}
+.copy p{color:var(--soft);margin:0 0 12px;text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.copy .lead{font-size:18px;max-width:32rem}
 .kicker{font-weight:600;color:var(--amber)}
-.art{position:relative;z-index:1;border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
-.art{container-type:inline-size}
-.art img{display:block;width:100%;height:auto}
-.sign{position:absolute;left:0;right:0;top:11%;transform:translateY(-50%);text-align:center;font:italic 500 6.4cqw/1 Fraunces,Georgia,serif;color:var(--amber);text-shadow:0 0 18px rgba(242,181,68,.45)}
-.anchor{position:absolute;width:2px;height:2px}
-
-.hero{padding-top:clamp(28px,5vw,64px)}
-.hero h1{font-size:clamp(40px,6.2vw,76px);margin:8px 0 16px}
-.hero h1 em{font-weight:500;color:var(--amber)}
-.hero .lead{font-size:18px;color:var(--soft);max-width:30rem}
-.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 24px;color:var(--soft);font-size:15px}
-.facts span{white-space:nowrap}
+.facts,.info{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 22px;color:var(--soft);font-size:15px}
+.facts span,.info span{white-space:nowrap}
 .actions{display:flex;flex-wrap:wrap;gap:10px}
+.skip-pill,.scrim,.dust{display:none}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:60;background:var(--paper);color:#1a2e24;padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none}
+.skip-link:focus{top:10px}
+
+/* modo vivo (con JS y sin "reducir movimiento") */
+html.live .tour{height:var(--tour-h,520vh)}
+html.live .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:var(--bg)}
+html.live .scene{position:absolute;inset:0;pointer-events:none}
+html.live .layer{position:absolute;left:0;top:0;z-index:1;max-height:none;aspect-ratio:auto;will-change:opacity}
+html.live .cam{will-change:transform}
+html.live .scrim{display:block;position:absolute;inset:0;z-index:2;pointer-events:none;background:
+  linear-gradient(180deg,rgba(10,16,13,.6),transparent 18%),
+  linear-gradient(0deg,rgba(14,22,18,.9),rgba(14,22,18,.4) 34%,transparent 60%),
+  linear-gradient(90deg,rgba(14,22,18,.8),rgba(14,22,18,.32) 36%,transparent 64%)}
+html.live .dust{display:block;position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+html.live .copy{position:absolute;z-index:4;left:max(5vw,16px);right:max(5vw,16px);bottom:clamp(28px,8vh,84px);padding:0;max-width:42rem;will-change:transform,opacity}
+html.live .copy a,html.live .copy button{pointer-events:auto}
+html.live .skip-pill{display:inline-flex;align-items:center;gap:8px;flex:none;min-height:44px;padding:0 16px;border-radius:999px;background:rgba(246,239,226,.06);border:1px solid rgba(246,239,226,.38);font:600 14px Figtree,sans-serif;text-decoration:none;transition:opacity .4s,background .2s}
+html.live .skip-pill:hover{background:rgba(246,239,226,.16)}
+html.live .mark{position:absolute;left:0;width:1px;height:1px;pointer-events:none}
 
 /* menú */
-.menu{position:relative;z-index:3;padding:0 0 clamp(24px,4vw,48px)}
+.menu{position:relative;z-index:3;padding:clamp(28px,5vw,64px) 0 clamp(24px,4vw,48px);background:linear-gradient(180deg,#1d1310,var(--bg) 140px)}
 .card{background:var(--paper);color:#22201b;border-radius:24px;padding:clamp(22px,4vw,48px);box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
 .card-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:8px}
 .card-head h2{font-size:clamp(32px,4vw,44px);color:#1a2e24}
@@ -104,8 +121,7 @@ a{color:inherit}
 .dish .p{grid-row:1;grid-column:2;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;color:#1a2e24}
 .fine{margin:16px 0 0;font-size:13px;color:#7a7263}
 
-/* mesa final */
-.close .info{display:grid;gap:4px;margin:16px 0 22px;color:var(--soft)}
+
 footer{position:relative;z-index:3;padding:28px 0 36px;color:var(--soft);font-size:14px;border-top:1px solid rgba(246,239,226,.08);background:#1d1310}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
 
@@ -132,14 +148,9 @@ dialog::backdrop{background:rgba(8,12,10,.62);-webkit-backdrop-filter:blur(3px);
 .hint{margin:14px 0 0;font-size:14px;color:#6b6457}
 .hint strong{color:#22201b}
 
-/* aparición de las escenas */
-.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
-.reveal.in{opacity:1;transform:none}
-
 @media (max-width:900px){
   .top nav,.top .btn{display:none}
-  .scene .wrap{grid-template-columns:minmax(0,1fr)}
-  .scene.flip .text{order:0}
+  html.live .top .skip-pill{margin-left:auto}
   .bar{display:flex;gap:10px;position:fixed;z-index:30;left:0;right:0;bottom:0;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(18,32,26,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(246,239,226,.1)}
   .bar .btn{flex:1;min-height:52px;font-size:17px}
   .bar .menu-link{flex:none;width:52px;padding:0}
@@ -147,134 +158,119 @@ dialog::backdrop{background:rgba(8,12,10,.62);-webkit-backdrop-filter:blur(3px);
   dialog{margin:auto 0 0;width:100%}
   .sheet{width:100%;border-radius:24px 24px 0 0}
   dialog[open] .sheet{animation:up .28s ease-out}
+  html.live .copy{bottom:calc(92px + env(safe-area-inset-bottom))}
 }
 @keyframes up{from{transform:translateY(40px);opacity:.4}}
+/* vertical (celu): foto arriba, texto abajo sobre un degradé al verde de fondo */
+@media (max-aspect-ratio:4/5){
+  html.live .scrim{background:linear-gradient(180deg,rgba(10,16,13,.55),transparent 14%),linear-gradient(0deg,var(--bg) 0,rgba(18,32,26,.97) 32%,rgba(18,32,26,.72) 46%,transparent 62%)}
+  html.live .copy{left:16px;right:16px}
+  html.live .copy h1{font-size:34px;margin:4px 0 10px}
+  html.live .copy h2{font-size:30px;margin:4px 0 10px}
+  html.live .copy p,html.live .copy .lead{font-size:15.5px;line-height:1.5;margin-bottom:8px}
+  html.live .facts,html.live .info{margin:10px 0 14px;font-size:14px}
+  html.live .actions .btn{min-height:46px;padding:0 18px}
+  html.live .actions [data-reservar]{display:none}
+  html.live .scene:last-of-type .actions [data-reservar]{display:inline-flex}
+}
+@media (max-aspect-ratio:4/5) and (max-height:700px){
+  html.live .copy .lead,html.live .scene:first-of-type .facts{display:none}
+}
 @media (max-width:600px){
   .cols{grid-template-columns:minmax(0,1fr)}
-  .hero{padding-top:20px;padding-bottom:24px}
-  .hero h1{font-size:34px;margin:4px 0 0}
-  .hero .lead,.hero .facts,.hero .actions{display:none}
-  .hero .art{height:210px}
-  .hero .art img{height:100%;object-fit:cover;object-position:50% 20%}
-  .hero .sign{top:8%}
-  .hero .anchor{top:48%!important}
-  .art{border-radius:20px}
   .people a{min-height:52px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   dialog[open] .sheet{animation:none}
-  .reveal{opacity:1;transform:none;transition:none}
 }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#menu">Saltar el recorrido e ir al menú</a>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#inicio"><b>La</b> Farina</a>
     <nav aria-label="Secciones"><a href="#menu">Menú</a><a href="#salon">Salón</a><a href="#cocina">Cocina</a><a href="#mesa">Dónde estamos</a></nav>
+    <a class="skip-pill" href="#menu">Saltar recorrido <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
     <button class="btn" type="button" data-reservar>Reservar</button>
   </div>
 </header>
 
-<main class="journey" id="inicio">
-  <svg class="trail" aria-hidden="true">
-    <defs>
-      <filter id="powder" x="-10%" y="-10%" width="120%" height="120%">
-        <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/>
-        <feDisplacementMap in="SourceGraphic" scale="5"/>
-      </filter>
-      <path id="trail-path" fill="none" stroke-linecap="round"/>
-      <filter id="haze"><feGaussianBlur stdDeviation="9"/></filter>
-      <mask id="drawn" maskUnits="userSpaceOnUse"><path id="trail-mask" fill="none" stroke="#fff" stroke-width="44" stroke-linecap="round"/></mask>
-    </defs>
-    <g mask="url(#drawn)">
-      <use href="#trail-path" stroke="#fbf6ea" stroke-width="26" opacity=".14" filter="url(#haze)"/>
-      <use href="#trail-path" stroke="#fbf6ea" stroke-width="3" opacity=".85" filter="url(#powder)"/>
-      <use href="#trail-path" stroke="#fbf6ea" stroke-width="2.6" opacity=".7" stroke-dasharray="0 9" transform="translate(7 3)"/>
-      <use href="#trail-path" stroke="#f2b544" stroke-width="1.6" opacity=".45" stroke-dasharray="0 13" transform="translate(-6 -2)"/>
-    </g>
-    <circle id="trail-head" r="5" fill="#fbf6ea" opacity="0"/>
-  </svg>
+<main id="inicio">
+<div class="tour">
+ <div class="stage">
+  <div class="scrim" aria-hidden="true"></div>
+  <canvas class="dust" id="dust" aria-hidden="true"></canvas>
 
   <!-- escena: vidriera desde la calle -->
-  <section class="scene hero" aria-labelledby="t-hero">
-    <div class="wrap">
-      <div class="text">
-        <span class="kicker">Trattoria de barrio · pasta fresca</span>
-        <h1 id="t-hero">La pasta se estira acá, <em>a la vista de la calle.</em></h1>
-        <p class="lead">Asomate a la vidriera: amasamos todas las mañanas y a la noche se prenden las luces del salón.</p>
-        <div class="facts"><span data-horario></span><span data-direccion></span></div>
-        <div class="actions"><button class="btn" type="button" data-reservar>Reservar mesa</button><a class="btn ghost" href="#menu">Ver el menú</a></div>
-      </div>
-      <div class="art">
-        <img src="img/vidriera.jpg" width="1600" height="1285" alt="Fachada de la trattoria de noche, con toldo rayado y la vidriera iluminada con gente cenando" loading="eager" decoding="async">
-        <span class="sign" aria-hidden="true">La Farina</span>
-        <span class="anchor" data-anchor style="left:54%;top:41%"></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- menú con precios, apenas empieza -->
-  <section class="menu" id="menu" aria-labelledby="t-menu">
-    <div class="wrap">
-      <div class="card">
-        <div class="card-head"><h2 id="t-menu">Menú de hoy</h2><p>Precios finales en pesos · actualizado esta semana</p></div>
-        <nav class="cats" aria-label="Categorías del menú" id="cats"></nav>
-        <div class="cols" id="dishes"></div>
-        <p class="fine">Tenemos opciones sin TACC y vegetarianas: avisanos al reservar. Menú y precios de ejemplo, para reemplazar por los del local.</p>
-      </div>
+  <section class="scene" aria-labelledby="t-hero">
+    <div class="layer" style="--ar:2272/1824"><div class="cam">
+      <img src="img/vidriera.jpg" width="2272" height="1824" alt="Fachada de la trattoria de noche, con toldo rayado y la vidriera iluminada con gente cenando" fetchpriority="high" decoding="async">
+      <span class="sign" aria-hidden="true">La Farina</span>
+    </div></div>
+    <div class="copy">
+      <span class="kicker">Trattoria de barrio · pasta fresca</span>
+      <h1 id="t-hero">La pasta se estira acá, <em>a la vista de la calle.</em></h1>
+      <p class="lead">Asomate a la vidriera: amasamos todas las mañanas y a la noche se prenden las luces del salón.</p>
+      <div class="facts"><span data-horario></span><span data-direccion></span></div>
+      <div class="actions"><button class="btn" type="button" data-reservar>Reservar mesa</button><a class="btn ghost" href="#menu">Ver el menú</a></div>
     </div>
   </section>
 
   <!-- escena: salón con luces cálidas -->
-  <section class="scene flip" id="salon" aria-labelledby="t-salon">
-    <div class="wrap">
-      <div class="art reveal">
-        <img src="img/salon.jpg" width="1600" height="1205" alt="Salón con guirnalda de lamparitas, mesas con manteles cuadrillé y estante de vinos" loading="lazy" decoding="async">
-        <span class="anchor" data-anchor style="left:25%;top:11%"></span>
-      </div>
-      <div class="text">
-        <span class="kicker">Adentro</span>
-        <h2 id="t-salon">Un salón chico, con luz de lamparitas</h2>
-        <p>Catorce mesas con mantel cuadrillé, una guirnalda que nunca se apaga y vino servido en copa o en jarra. Se viene a charlar largo.</p>
-        <p>Mesas para dos, para seis o juntamos las que hagan falta para cumpleaños y sobremesas.</p>
-      </div>
+  <section class="scene" id="salon" aria-labelledby="t-salon">
+    <div class="layer" style="--ar:2336/1760"><div class="cam">
+      <img src="img/salon.jpg" width="2336" height="1760" alt="Salón con guirnalda de lamparitas, mesas con manteles cuadrillé y estante de vinos" decoding="async">
+    </div></div>
+    <div class="copy">
+      <span class="kicker">Adentro</span>
+      <h2 id="t-salon">Un salón chico, con luz de lamparitas</h2>
+      <p>Catorce mesas con mantel cuadrillé, una guirnalda que nunca se apaga y vino servido en copa o en jarra. Se viene a charlar largo.</p>
+      <p>Mesas para dos, para seis o juntamos las que hagan falta para cumpleaños y sobremesas.</p>
     </div>
   </section>
 
   <!-- escena: cocina -->
   <section class="scene" id="cocina" aria-labelledby="t-cocina">
-    <div class="wrap">
-      <div class="text">
-        <span class="kicker">La cocina</span>
-        <h2 id="t-cocina">Harina, huevo y una olla que no para de hervir</h2>
-        <p>La masa se hace a mano a la mañana: tagliatelle, sorrentinos y ravioles salen de la mesada a la olla en el momento.</p>
-        <p>Las salsas se cocinan despacio: el ragù arranca antes del mediodía y está listo para la cena.</p>
-      </div>
-      <div class="art reveal">
-        <img src="img/cocina.jpg" width="1600" height="1205" alt="Cocina: manos con harina armando tagliatelle, olla humeante al fuego y ollas de cobre colgadas" loading="lazy" decoding="async">
-        <span class="anchor" data-anchor style="left:87%;top:21%"></span>
-      </div>
+    <div class="layer" style="--ar:2336/1760"><div class="cam">
+      <img src="img/cocina.jpg" width="2336" height="1760" alt="Cocina: manos con harina armando tagliatelle, olla humeante al fuego y ollas de cobre colgadas" decoding="async">
+    </div></div>
+    <div class="copy">
+      <span class="kicker">La cocina</span>
+      <h2 id="t-cocina">Harina, huevo y una olla que no para de hervir</h2>
+      <p>La masa se hace a mano a la mañana: tagliatelle, sorrentinos y ravioles salen de la mesada a la olla en el momento.</p>
+      <p>Las salsas se cocinan despacio: el ragù arranca antes del mediodía y está listo para la cena.</p>
     </div>
   </section>
 
   <!-- escena: mesa servida -->
-  <section class="scene flip close" id="mesa" aria-labelledby="t-mesa">
-    <div class="wrap">
-      <div class="art reveal">
-        <img src="img/mesa.jpg" width="1600" height="1205" alt="Mesa servida vista desde arriba: spaghetti al tomate, vino tinto, pan y una vela" loading="lazy" decoding="async">
-        <span class="anchor" data-anchor style="left:40%;top:58%"></span>
-      </div>
-      <div class="text">
-        <span class="kicker">Tu mesa</span>
-        <h2 id="t-mesa">La mesa ya está puesta. Falta que vengas.</h2>
-        <p>Elegí el día y cuántos son: te abrimos WhatsApp con el mensaje listo y te confirmamos el horario ahí.</p>
-        <div class="info"><span data-horario></span><span data-direccion></span></div>
-        <div class="actions"><button class="btn" type="button" data-reservar>Reservar mesa</button></div>
-      </div>
+  <section class="scene" id="mesa" aria-labelledby="t-mesa">
+    <div class="layer" style="--ar:2336/1760"><div class="cam">
+      <img src="img/mesa.jpg" width="2336" height="1760" alt="Mesa servida vista desde arriba: spaghetti al tomate, vino tinto, pan y una vela" decoding="async">
+    </div></div>
+    <div class="copy">
+      <span class="kicker">Tu mesa</span>
+      <h2 id="t-mesa">La mesa ya está puesta. Falta que vengas.</h2>
+      <p>Elegí el día y cuántos son: te abrimos WhatsApp con el mensaje listo y te confirmamos el horario ahí.</p>
+      <div class="info"><span data-horario></span><span data-direccion></span></div>
+      <div class="actions"><button class="btn" type="button" data-reservar>Reservar mesa</button></div>
     </div>
   </section>
+ </div>
+</div>
+
+<!-- menú con precios -->
+<section class="menu" id="menu" aria-labelledby="t-menu">
+  <div class="wrap">
+    <div class="card">
+      <div class="card-head"><h2 id="t-menu" tabindex="-1">Menú de hoy</h2><p>Precios finales en pesos · actualizado esta semana</p></div>
+      <nav class="cats" aria-label="Categorías del menú" id="cats"></nav>
+      <div class="cols" id="dishes"></div>
+      <p class="fine">Tenemos opciones sin TACC y vegetarianas: avisanos al reservar. Menú y precios de ejemplo, para reemplazar por los del local.</p>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer><div class="wrap"><span><b>La Farina</b> · trattoria de barrio</span><span data-direccion></span><span>WhatsApp <span data-tel></span></span></div></footer>
@@ -348,50 +344,170 @@ dialog::backdrop{background:rgba(8,12,10,.62);-webkit-backdrop-filter:blur(3px);
   $('[data-cerrar]').addEventListener('click', () => dlg.close());
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
 
-  /* aparición suave de las escenas */
-  const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  $$('.reveal').forEach((el) => io.observe(el));
+  /* "Ver el menú": salto directo, sin recorrer el viaje */
+  $$('a[href="#menu"]').forEach((a) => a.addEventListener('click', (e) => {
+    e.preventDefault();
+    $('#menu').scrollIntoView({ behavior: 'instant' });
+    $('#t-menu').focus({ preventScroll: true });
+  }));
 
-  /* trazo de harina y vapor que une las escenas */
-  const journey = $('.journey'), trail = $('.trail'), path = $('#trail-path'), mask = $('#trail-mask'), head = $('#trail-head');
-  let total = 0, table = [], shown = 0, target = 0, raf = 0;
-  const build = () => {
-    const box = journey.getBoundingClientRect();
-    const W = box.width;
-    trail.setAttribute('viewBox', `0 0 ${W} ${box.height}`);
-    const pts = $$('[data-anchor]').map((a) => { const r = a.getBoundingClientRect(); return [r.left - box.left, r.top - box.top]; });
-    let d = `M${pts[0][0]} ${pts[0][1]}`;
-    for (let i = 1; i < pts.length; i++) {
-      const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], h = y1 - y0, s = i % 2 ? 1 : -1, sw = Math.min(W * .28, 320);
-      d += W < 900
-        ? ` C${W - 10} ${y0 + h * .2} ${W - 10} ${y1 - h * .3} ${x1} ${y1}`
-        : ` C${x0 + s * sw} ${y0 + h * .38} ${x1 - s * sw} ${y1 - h * .42} ${x1} ${y1}`;
-    }
-    path.setAttribute('d', d); mask.setAttribute('d', d);
-    total = path.getTotalLength();
-    mask.style.strokeDasharray = `${total} ${total}`;
-    table = []; let maxY = -Infinity;
-    for (let i = 0; i <= 300; i++) { const L = total * i / 300; maxY = Math.max(maxY, path.getPointAtLength(L).y); table.push([L, maxY]); }
-    measure(); shown = quiet ? total : Math.min(shown, target); paint();
-  };
-  const measure = () => {
-    if (quiet) { target = total; return; }
-    const y = window.scrollY + innerHeight * .62 - (journey.getBoundingClientRect().top + window.scrollY);
-    const hit = table.find(([, my]) => my >= y);
-    target = hit ? hit[0] : total;
-  };
-  const paint = () => {
-    mask.style.strokeDashoffset = String(total - shown);
-    const p = path.getPointAtLength(Math.max(0, Math.min(total, shown)));
-    head.setAttribute('cx', p.x); head.setAttribute('cy', p.y);
-    head.setAttribute('opacity', shown > 2 && shown < total - 2 ? '.9' : '0');
-  };
-  const tick = () => { shown += (target - shown) * .12; if (Math.abs(target - shown) < .5) shown = target; paint(); raf = shown !== target ? requestAnimationFrame(tick) : 0; };
-  const onScroll = () => { measure(); if (!raf) raf = requestAnimationFrame(tick); };
-  addEventListener('scroll', onScroll, { passive: true });
-  const ro = new ResizeObserver(() => build()); ro.observe(journey);
-  addEventListener('load', build);
+  /* ======================================================================
+     Recorrido cinematográfico: el scroll mueve una cámara sobre las 4 fotos
+     y un hilo de harina y vapor (partículas) cruza entre escena y escena.
+     ====================================================================== */
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  mq.addEventListener('change', () => location.reload());
+  if (document.documentElement.classList.contains('live') && !mq.matches) {
+    const tour = $('.tour'), stage = $('.stage'), cv = $('#dust'), ctx = cv.getContext('2d');
+    const scenes = $$('.scene', stage), layers = scenes.map((s) => $('.layer', s)), cams = scenes.map((s) => $('.cam', s));
+    const imgs = cams.map((c) => $('img', c)), copies = scenes.map((s) => $('.copy', s)), pill = $('.skip-pill');
+    const N = scenes.length, PMAX = 3.6;
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const sm = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
+
+    /* los anclajes #salon, #cocina, #mesa pasan a marcas ubicadas en el scroll */
+    const marks = scenes.slice(1).map((s) => { const m = document.createElement('span'); m.id = s.id; m.className = 'mark'; s.removeAttribute('id'); tour.append(m); return m; });
+
+    /* cámara: punto de la foto (x,y en 0–1), zoom s y dónde cae en el marco (fx,fy); l = horizontal, p = vertical */
+    const CAM = [
+      { l: { a: { x: .46, y: .5, s: 1, fx: .62, fy: .5, free: .13, top: 1 }, b: { x: .42, y: .5, s: 2.3 } }, p: { a: { x: .5, y: .45, s: 1, top: 1 }, b: { x: .42, y: .52, s: 2.1 } }, ease: (q) => q ** 2.1 },
+      { l: { a: { x: .42, y: .5, s: 1.02 }, b: { x: .32, y: .62, s: 1.3 } }, p: { a: { x: .42, y: .45, s: 1 }, b: { x: .34, y: .55, s: 1.25 } } },
+      { l: { a: { x: .3, y: .58, s: 1.2 }, b: { x: .72, y: .42, s: 1.2 } }, p: { a: { x: .24, y: .6, s: 1 }, b: { x: .78, y: .5, s: 1.1 } } },
+      { l: { a: { x: .5, y: .5, s: 1.02 }, b: { x: .42, y: .58, s: 1.32 } }, p: { a: { x: .42, y: .58, s: 1 }, b: { x: .4, y: .6, s: 1.15 } } }
+    ];
+
+    let VW = 0, VH = 0, FT = 0, FH = 0, portrait = false, tourTop = 0, span = 1, dims = [], rects = [];
+    let Pt = 0, Pc = 0, copyOp = [1, 0, 0, 0], lastKey = '';
+
+    const layout = () => {
+      VW = innerWidth; VH = stage.clientHeight; portrait = VW / VH < .8;
+      FT = portrait ? 64 : 0; FH = portrait ? Math.round(VH * .56) : VH;
+      layers.forEach((l, i) => {
+        l.style.top = FT + 'px'; l.style.height = FH + 'px';
+        const r = imgs[i].naturalWidth ? imgs[i].naturalWidth / imgs[i].naturalHeight : imgs[i].width / imgs[i].height || 1.3;
+        const dw = Math.max(VW, FH * r), dh = dw / r; dims[i] = { dw, dh };
+        cams[i].style.width = dw + 'px'; cams[i].style.height = dh + 'px';
+      });
+      const unit = portrait ? 1.05 : 1.3, th = Math.round(VH * (1 + PMAX * unit));
+      tour.style.setProperty('--tour-h', th + 'px');
+      tourTop = tour.getBoundingClientRect().top + scrollY; span = th - VH;
+      marks.forEach((m, i) => (m.style.top = ((i + 1 + .3) / PMAX) * span + 'px'));
+      const sr = stage.getBoundingClientRect();
+      rects = copies.map((c) => { const r = c.getBoundingClientRect(); return [r.left - sr.left, r.top - sr.top, r.width, r.height]; });
+      dust.resize(); lastKey = '';
+    };
+
+    const camera = (i, P) => {
+      const c = CAM[i], k = portrait ? c.p : c.l, a = k.a, b = k.b;
+      const q = i ? clamp((P - (i - .45)) / 1.5) : clamp(P / .95), e = (c.ease || ((v) => v))(q);
+      const L = (u, v) => u + (v - u) * e;
+      const s = L(a.s, b.s), x = L(a.x, b.x), y = L(a.y, b.y), fx = L(a.fx ?? .5, b.fx ?? .5), fy = L(a.fy ?? .5, b.fy ?? .5);
+      const { dw, dh } = dims[i];
+      let tx = VW * fx - s * x * dw, ty = FH * fy - s * y * dh;
+      tx = Math.min((a.free || 0) * VW * (1 - e), Math.max(VW - s * dw, tx));
+      ty = Math.min(0, Math.max(FH - s * dh, ty));
+      if (a.top) ty *= e;
+      return `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${s.toFixed(4)})`;
+    };
+
+    const apply = (P) => {
+      const key = P.toFixed(4) + VW + VH; if (key === lastKey) return; lastKey = key;
+      for (let i = 0; i < N; i++) {
+        const op = i ? sm((P - (i - .4)) / .38) : 1, covered = i < N - 1 && P >= i + .98;
+        const on = op > .004 && !covered;
+        layers[i].style.opacity = op; layers[i].style.visibility = on ? 'visible' : 'hidden';
+        if (on) cams[i].style.transform = camera(i, P);
+        const inn = i ? sm((P - (i - .02)) / .2) : 1, out = i < N - 1 ? 1 - sm((P - (i + .45)) / .13) : 1, o = inn * out;
+        copyOp[i] = o;
+        copies[i].style.opacity = o; copies[i].style.visibility = o > .01 ? 'visible' : 'hidden';
+        copies[i].style.transform = `translate3d(0,${((1 - inn) * 18 - (1 - out) * 12).toFixed(1)}px,0)`;
+        $$('.actions', copies[i]).forEach((el) => (el.inert = o < .5));
+      }
+      pill.style.opacity = P > 3.1 ? 0 : 1; pill.style.pointerEvents = P > 3.1 ? 'none' : '';
+    };
+
+    /* ---------- harina y vapor ---------- */
+    const dust = (() => {
+      const mk = (w, draw) => { const c = document.createElement('canvas'); c.width = c.height = w; draw(c.getContext('2d'), w); return c; };
+      const dot = mk(32, (g, w) => { const r = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); r.addColorStop(0, 'rgba(255,251,240,1)'); r.addColorStop(.28, 'rgba(255,247,230,.65)'); r.addColorStop(1, 'rgba(255,244,224,0)'); g.fillStyle = r; g.fillRect(0, 0, w, w); });
+      const puffs = [0, 1, 2].map(() => mk(128, (g, w) => { for (let i = 0; i < 10; i++) { const x = w * (.27 + Math.random() * .46), y = w * (.27 + Math.random() * .46), rr = w * (.13 + Math.random() * .17), r = g.createRadialGradient(x, y, 0, x, y, rr); r.addColorStop(0, 'rgba(244,238,228,.2)'); r.addColorStop(1, 'rgba(244,238,228,0)'); g.fillStyle = r; g.beginPath(); g.arc(x, y, rr, 0, 7); g.fill(); } }));
+      const CTRL = {
+        l: [[-.06, .34], [.14, .22], [.36, .3], [.55, .16], [.76, .26], [.9, .44], [.82, .62], [.66, .7], [.6, .84]],
+        p: [[-.06, .3], [.2, .2], [.46, .3], [.72, .18], [.94, .3], [.76, .42], [.5, .4]]
+      };
+      let W = 0, H = 0, dpr = 1, pts = [], lens = [], total = 1, parts = [], acc = 0;
+      const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / .75;
+      const build = () => {
+        const c = (portrait ? CTRL.p : CTRL.l).map(([x, y]) => [x * W, y * H]);
+        const ext = [c[0], ...c, c[c.length - 1]]; pts = []; lens = [0]; total = 0;
+        for (let i = 1; i < ext.length - 2; i++) for (let k = 0; k < 14; k++) {
+          const t = k / 14, t2 = t * t, t3 = t2 * t, [p0, p1, p2, p3] = [ext[i - 1], ext[i], ext[i + 1], ext[i + 2]];
+          pts.push([0, 1].map((d) => .5 * (2 * p1[d] + (-p0[d] + p2[d]) * t + (2 * p0[d] - 5 * p1[d] + 4 * p2[d] - p3[d]) * t2 + (-p0[d] + 3 * p1[d] - 3 * p2[d] + p3[d]) * t3)));
+        }
+        pts.push(c[c.length - 1]);
+        for (let i = 1; i < pts.length; i++) { total += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); lens.push(total); }
+      };
+      const at = (t) => {
+        const L = clamp(t) * total; let lo = 0, hi = lens.length - 1;
+        while (hi - lo > 1) { const m = (lo + hi) >> 1; lens[m] < L ? (lo = m) : (hi = m); }
+        const a = pts[lo], b = pts[hi], u = (L - lens[lo]) / ((lens[hi] - lens[lo]) || 1), dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy) || 1;
+        return [a[0] + dx * u, a[1] + dy * u, -dy / d, dx / d];
+      };
+      const resize = () => {
+        W = stage.clientWidth; H = VH; dpr = Math.min(devicePixelRatio || 1, portrait ? 1.5 : 2);
+        cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); build(); parts = [];
+      };
+      const power = (P) => P >= 3 ? .3 : .22 + .78 * Math.sin(Math.PI * clamp(((P % 1) - .42) / .6)) ** 1.5;
+      const spawn = (th) => {
+        const flour = Math.random() < .68, core = Math.random() < .55;
+        parts.push({ f: flour, t: clamp(th - Math.abs(gauss()) * .17 + .012), o: gauss() * (flour ? (core ? 3 : 15) : 12), lift: 0, age: 0, ph: Math.random() * 6.3,
+          life: flour ? 2.2 + Math.random() * 2.2 : 3.4 + Math.random() * 2.6, sz: flour ? 6 + Math.random() * 12 : 36 + Math.random() * 62, sp: .012 + Math.random() * .03, v: (Math.random() * 3) | 0, amber: flour && Math.random() < .12 });
+      };
+      const draw = (dt, P) => {
+        ctx.clearRect(0, 0, W, H);
+        const th = .03 + .97 * clamp(P / 3.3), pw = power(P), cap = portrait ? 240 : 380;
+        acc += dt * (16 + 90 * pw) * (portrait ? .75 : 1);
+        while (acc >= 1 && parts.length < cap) { spawn(th); acc--; } acc %= 1;
+        parts = parts.filter((p) => p.age < p.life);
+        for (const p of parts) {
+          p.age += dt; p.t = clamp(p.t + p.sp * dt * (p.f ? 1 : .4)); p.lift += (p.f ? 5 : 20) * dt;
+          const u = clamp(p.age / p.life), env = Math.sin(Math.PI * u) ** 1.25, [x0, y0, nx, ny] = at(p.t), sw = Math.sin(p.age * 1.3 + p.ph) * (p.f ? 3 : 10);
+          const x = x0 + nx * (p.o + sw), y = y0 + ny * (p.o + sw) - p.lift;
+          if (p.f) {
+            ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = env * (.4 + .6 * pw) * .95;
+            const s = p.sz * (.7 + .3 * env); ctx.drawImage(dot, x - s / 2, y - s / 2, s, s);
+            if (p.amber) { ctx.globalAlpha *= .5; ctx.fillStyle = '#f2b544'; ctx.beginPath(); ctx.arc(x, y, 1.6, 0, 7); ctx.fill(); }
+          } else {
+            ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = env * (.35 + .65 * pw) * .4;
+            const s = p.sz * (.6 + .9 * u); ctx.drawImage(puffs[p.v], x - s / 2, y - s / 2, s, s);
+          }
+        }
+        /* a prueba de errores: el texto visible nunca queda bajo el hilo */
+        ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-out';
+        rects.forEach(([rx, ry, rw, rh], i) => { if (copyOp[i] < .02) return; [[46, .22], [30, .3], [16, .5], [6, 1]].forEach(([pd, a]) => { ctx.fillStyle = `rgba(0,0,0,${a * copyOp[i]})`; ctx.fillRect(rx - pd, ry - pd, rw + 2 * pd, rh + 2 * pd); }); });
+        ctx.globalCompositeOperation = 'source-over';
+      };
+      return { resize, draw };
+    })();
+
+    /* ---------- bucle: sólo corre mientras el recorrido se ve ---------- */
+    let raf = 0, last = 0, inView = true;
+    const frame = (now) => {
+      const dt = Math.min(.05, (now - last) / 1000) || .016; last = now;
+      Pc += (Pt - Pc) * (1 - Math.exp(-dt * 10)); if (Math.abs(Pt - Pc) < 1e-4) Pc = Pt;
+      apply(Pc); dust.draw(dt, Pc);
+      raf = requestAnimationFrame(frame);
+    };
+    const run = () => { if (!raf && inView && !document.hidden) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+    const halt = () => { cancelAnimationFrame(raf); raf = 0; };
+    const onScroll = () => { Pt = clamp((scrollY - tourTop) / span) * PMAX; };
+    new IntersectionObserver(([en]) => { inView = en.isIntersecting; inView ? run() : halt(); }).observe(stage);
+    document.addEventListener('visibilitychange', () => (document.hidden ? halt() : run()));
+    addEventListener('scroll', onScroll, { passive: true });
+    new ResizeObserver(() => { layout(); onScroll(); Pc = Pt; }).observe(stage);
+    imgs.forEach((im) => im.addEventListener('load', () => { layout(); apply(Pc); }));
+    layout(); onScroll(); Pc = Pt; apply(Pc); run();
+  }
 }
 </script>
 </body>
