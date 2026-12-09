@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" preserveAspectRatio="xMidYMid slice">
+  <!-- Dibujo de reemplazo: vista aérea al atardecer. Reemplazar por assets/aerea.webp (4:5). -->
+  <defs>
+    <linearGradient id="tarde" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#F4A259" stop-opacity=".38"/>
+      <stop offset=".55" stop-color="#F4A259" stop-opacity=".08"/>
+      <stop offset="1" stop-color="#0F3B3E" stop-opacity=".28"/>
+    </linearGradient>
+    <pattern id="techo" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(90)">
+      <rect width="14" height="14" fill="#D9D3C8"/><path d="M0 0h14" stroke="#C8C0B2" stroke-width="2"/>
+    </pattern>
+    <filter id="blando"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>
+  <rect width="1000" height="1250" fill="#8E8A80"/>
+  <!-- manzanas -->
+  <g fill="#BDB7AC">
+    <rect x="-20" y="-20" width="340" height="300"/><rect x="380" y="-20" width="320" height="300"/><rect x="760" y="-20" width="280" height="300"/>
+    <rect x="-20" y="360" width="340" height="560"/><rect x="380" y="360" width="320" height="560"/><rect x="760" y="360" width="280" height="560"/>
+    <rect x="-20" y="1000" width="340" height="280"/><rect x="380" y="1000" width="320" height="280"/><rect x="760" y="1000" width="280" height="280"/>
+  </g>
+  <!-- vereda / lote -->
+  <rect x="400" y="562" width="240" height="250" fill="#E4E2DC"/>
+  <!-- plaza -->
+  <rect x="780" y="380" width="240" height="260" fill="#6F8E78"/>
+  <g fill="#4E6F5C">
+    <circle cx="820" cy="420" r="26"/><circle cx="900" cy="450" r="34"/><circle cx="980" cy="410" r="22"/>
+    <circle cx="840" cy="540" r="30"/><circle cx="960" cy="580" r="28"/><circle cx="900" cy="610" r="18"/>
+  </g>
+  <!-- techos vecinos -->
+  <g>
+    <rect x="30" y="30" width="120" height="150" fill="url(#techo)"/><rect x="170" y="40" width="130" height="200" fill="#CDBFAE"/>
+    <rect x="410" y="30" width="140" height="120" fill="#D3CBBF"/><rect x="570" y="40" width="110" height="220" fill="url(#techo)"/>
+    <rect x="790" y="30" width="190" height="140" fill="#CBC3B6"/>
+    <rect x="30" y="390" width="130" height="190" fill="#D1C7B9"/><rect x="180" y="400" width="120" height="140" fill="url(#techo)"/>
+    <rect x="40" y="620" width="260" height="120" fill="#C9BFB1"/><rect x="40" y="770" width="120" height="130" fill="url(#techo)"/>
+    <rect x="410" y="390" width="270" height="140" fill="#D6CEC2"/>
+    <rect x="790" y="680" width="200" height="220" fill="#CEC6B9"/>
+    <rect x="30" y="1020" width="140" height="200" fill="url(#techo)"/><rect x="410" y="1020" width="160" height="180" fill="#D0C8BB"/><rect x="800" y="1030" width="170" height="160" fill="url(#techo)"/>
+  </g>
+  <!-- sombras largas hacia la izquierda -->
+  <g fill="#3E4A48" opacity=".35" filter="url(#blando)">
+    <polygon points="430,590 430,790 330,820 330,620"/>
+    <polygon points="170,40 170,240 120,250 120,50"/><polygon points="570,40 570,260 520,270 520,50"/>
+    <polygon points="790,680 790,900 740,910 740,690"/>
+  </g>
+  <!-- edificio destacado: techo -->
+  <rect x="430" y="590" width="180" height="200" fill="#EDE9E1"/>
+  <rect x="430" y="590" width="180" height="200" fill="none" stroke="#B9B1A3" stroke-width="3"/>
+  <rect x="470" y="630" width="60" height="44" fill="#CFCAC0"/><rect x="545" y="700" width="40" height="60" fill="#CFCAC0"/>
+  <rect x="604" y="590" width="6" height="200" fill="#F4A259" opacity=".7"/>
+  <!-- árboles de vereda -->
+  <g fill="#5C7A66"><circle cx="360" cy="600" r="16"/><circle cx="360" cy="720" r="18"/><circle cx="360" cy="840" r="15"/><circle cx="730" cy="300" r="16"/><circle cx="730" cy="980" r="17"/></g>
+  <rect width="1000" height="1250" fill="url(#tarde)"/>
+</svg>

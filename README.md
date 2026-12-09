@@ -57,3 +57,7 @@ const TEMPLATE = {
 | `notes` | no | Free-text transition notes for editors. |
 
 If the first scene has no `arrival` video, the preloader countdown is skipped and its `image` is shown straight away.
+
+## Otras plantillas
+
+- [`inmobiliaria/`](inmobiliaria/README.md): inmobiliaria con un edificio destacado. Tiene recorrido por scroll, fachada tocable, mapa y lista sincronizados, buscador escrito, favoritos y consulta por WhatsApp. Se personaliza desde `inmobiliaria/config.js`.

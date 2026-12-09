@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" preserveAspectRatio="xMidYMid slice">
+  <!-- Dibujo de reemplazo: living con luz de atardecer. Reemplazar por assets/interior.webp (4:5). Ventanal en x 58-92 %, y 18-70 %. -->
+  <defs>
+    <linearGradient id="afuera" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B9C6BE"/><stop offset=".55" stop-color="#F1C28E"/><stop offset="1" stop-color="#F4A259"/></linearGradient>
+    <linearGradient id="pared" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#E9E3D8"/><stop offset="1" stop-color="#C9C2B5"/></linearGradient>
+    <linearGradient id="piso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A58F78"/><stop offset="1" stop-color="#7D6A58"/></linearGradient>
+    <linearGradient id="sol" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBD9A8" stop-opacity=".85"/><stop offset="1" stop-color="#F4A259" stop-opacity=".35"/></linearGradient>
+    <filter id="b"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <rect width="1000" height="1250" fill="url(#pared)"/>
+  <rect y="880" width="1000" height="370" fill="url(#piso)"/>
+  <rect y="872" width="1000" height="10" fill="#B8AE9F"/>
+  <!-- ventanal -->
+  <rect x="580" y="225" width="340" height="650" fill="url(#afuera)"/>
+  <path d="M580 690 h340 v185 h-340z" fill="#8FA095" opacity=".55"/>
+  <path d="M600 640 h70 v50 h-70z M700 600 h90 v90 h-90z M820 650 h80 v40 h-80z" fill="#7A8C82" opacity=".6"/>
+  <circle cx="820" cy="560" r="46" fill="#FBD9A8" opacity=".9"/>
+  <g fill="none" stroke="#3B3833" stroke-width="12"><rect x="580" y="225" width="340" height="650"/><path d="M750 225v650"/></g>
+  <!-- cortina -->
+  <path d="M540 200 q20 340 -6 690 h40 q18 -350 0 -690z" fill="#EFE7DA"/>
+  <!-- manchas de sol en el piso y pared -->
+  <polygon points="590,882 910,882 760,1250 250,1250" fill="url(#sol)" filter="url(#b)"/>
+  <polygon points="300,300 420,280 420,700 300,740" fill="#FBD9A8" opacity=".35" filter="url(#b)"/>
+  <!-- sillón -->
+  <g>
+    <rect x="70" y="760" width="420" height="170" rx="22" fill="#5D6E66"/>
+    <rect x="70" y="700" width="420" height="110" rx="22" fill="#6B7C73"/>
+    <rect x="70" y="780" width="60" height="150" rx="18" fill="#53635C"/><rect x="430" y="780" width="60" height="150" rx="18" fill="#53635C"/>
+    <rect x="100" y="930" width="14" height="40" fill="#3B3833"/><rect x="446" y="930" width="14" height="40" fill="#3B3833"/>
+  </g>
+  <!-- mesa baja -->
+  <rect x="230" y="1010" width="300" height="22" rx="10" fill="#C9A27A"/><rect x="260" y="1032" width="10" height="60" fill="#8C6E52"/><rect x="490" y="1032" width="10" height="60" fill="#8C6E52"/>
+  <!-- planta -->
+  <rect x="470" y="800" width="60" height="80" rx="8" fill="#B9AE9D"/>
+  <g fill="#557060"><ellipse cx="480" cy="760" rx="22" ry="60" transform="rotate(-20 480 760)"/><ellipse cx="510" cy="740" rx="20" ry="70" transform="rotate(12 510 740)"/><ellipse cx="530" cy="780" rx="18" ry="50" transform="rotate(40 530 780)"/></g>
+  <!-- lámpara -->
+  <path d="M180 0v300" stroke="#3B3833" stroke-width="3"/><path d="M130 300h100l-20 50h-60z" fill="#E4D6C0"/>
+  <rect width="1000" height="1250" fill="#F4A259" opacity=".06"/>
+</svg>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alero Propiedades · Plantilla de ejemplo</title>
+<meta name="description" content="Plantilla de una página para inmobiliarias: recorrido por scroll, edificio interactivo, mapa y lista sincronizados. Datos de ejemplo.">
+<meta property="og:image" content="assets/compartir.jpg">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<!-- Toda la personalización está en config.js -->
+<script src="config.js"></script>
+<script>
+  (function () {
+    var c = (window.SITIO && SITIO.colores) || {}, r = document.documentElement.style;
+    var map = { piedra: '--piedra', piedraSombra: '--piedra-sombra', verde: '--verde', verdeClaro: '--verde-claro', tinta: '--tinta', luz: '--luz', brillo: '--brillo' };
+    for (var k in map) if (c[k]) r.setProperty(map[k], c[k]);
+    document.documentElement.classList.add('js');
+  })();
+</script>
+</head>
+<body>
+<a class="saltar-contenido" href="#edificio">Ir al edificio</a>
+
+<main>
+  <!-- ===== Recorrido por scroll ===== -->
+  <section id="recorrido" class="recorrido" aria-label="Recorrido del edificio">
+    <div class="recorrido__pista">
+      <div class="recorrido__escenario">
+        <div class="recorrido__visor">
+          <div class="marco" data-marco="recorrido">
+            <div class="capa capa--aerea" data-imagen="aerea"></div>
+            <div class="capa capa--fachada" data-imagen="fachada"></div>
+            <div class="capa capa--interior" data-imagen="interior"></div>
+          </div>
+          <button class="boton-saltear" type="button" data-saltear></button>
+        </div>
+        <div class="recorrido__texto">
+          <div class="leyendas" aria-live="polite"></div>
+          <div class="cota-progreso" role="group" aria-label="Escenas del recorrido"></div>
+        </div>
+      </div>
+    </div>
+    <div class="recorrido__estatico" hidden></div>
+  </section>
+
+  <!-- ===== Edificio interactivo ===== -->
+  <section id="edificio" class="edificio" tabindex="-1">
+    <div class="envoltura edificio__grilla">
+      <header class="edificio__cabeza">
+        <h2 class="titulo-elevacion" data-texto="edificioTitulo"></h2>
+        <p class="bajada" data-texto="edificioTexto"></p>
+        <ul class="referencias" aria-label="Referencias">
+          <li><span class="muestra muestra--disponible"></span>Disponible</li>
+          <li><span class="muestra muestra--reservado"></span>Reservado</li>
+          <li><span class="muestra muestra--vendido"></span>Vendido</li>
+        </ul>
+      </header>
+      <figure class="edificio__fachada">
+        <div class="marco" data-marco="edificio">
+          <div class="capa" data-imagen="fachada"></div>
+        </div>
+        <figcaption class="nota-imagen" data-nota="fachada"></figcaption>
+      </figure>
+      <div class="edificio__lado">
+        <nav class="botonera" aria-label="Unidades por piso"></nav>
+        <aside class="ficha" aria-live="polite" aria-label="Ficha de la unidad"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Barrio: buscador, filtros, mapa y lista ===== -->
+  <section id="barrio" class="barrio">
+    <div class="envoltura">
+      <header class="barrio__cabeza">
+        <h2 class="titulo-elevacion" data-texto="explorarTitulo"></h2>
+        <p class="bajada" data-texto="explorarTexto"></p>
+      </header>
+
+      <form class="buscador" role="search" autocomplete="off">
+        <label for="busqueda" class="cota-etiqueta" data-texto="buscadorEtiqueta"></label>
+        <div class="buscador__fila">
+          <input id="busqueda" name="q" type="search" enterkeyhint="search">
+          <button type="submit" class="boton boton--verde">Buscar</button>
+        </div>
+        <div class="buscador__entendi" aria-live="polite"></div>
+        <div class="buscador__ejemplos"></div>
+      </form>
+
+      <div class="filtros" aria-label="Filtros"></div>
+    </div>
+
+    <div class="envoltura barrio__grilla">
+      <div class="mapa-contenedor">
+        <div class="mapa" role="group" aria-label="Mapa ilustrativo del barrio"></div>
+        <p class="mapa__nota"></p>
+      </div>
+      <div class="lista-contenedor">
+        <p class="lista__conteo" aria-live="polite"></p>
+        <ol class="lista"></ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Cierre ===== -->
+  <section id="contacto" class="cierre">
+    <div class="envoltura cierre__grilla">
+      <div>
+        <h2 class="titulo-elevacion" data-texto="cierreTitulo"></h2>
+        <p class="bajada" data-texto="cierreTexto"></p>
+        <a class="boton boton--piedra" data-wa="general"></a>
+      </div>
+      <dl class="contacto"></dl>
+    </div>
+    <p class="envoltura aviso-ejemplo" data-texto="avisoEjemplo"></p>
+  </section>
+</main>
+
+<a class="wa-fijo" data-wa="fijo" target="_blank" rel="noopener">
+  <svg class="icono" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 19.5l1.1-3.6A8 8 0 1 1 8.4 18.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.2 8.6c.3 2.6 2.2 4.6 4.9 5.3l1.2-1.2 1.6.8-.4 1.7c-3.8.3-7.6-3.5-7.4-7.4l1.7-.4.8 1.6z" fill="currentColor"/></svg>
+  <span class="wa-fijo__texto"><span data-wa-etiqueta></span><span class="wa-fijo__sel" data-wa-sel></span></span>
+</a>
+
+<script src="app.js"></script>
+</body>
+</html>
