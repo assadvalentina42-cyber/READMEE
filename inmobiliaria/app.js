@@ -168,7 +168,7 @@
   if (calibrar) { grillaCalibrar(sAerea); grillaCalibrar(sFach); }
   ['aerea', 'interior'].forEach(function (k) { var f = S.imagenes[k].foco; capas[k].style.transformOrigin = f.x + '% ' + f.y + '%'; });
 
-  var CORTES = [0, .1, .35, .6, .78];
+  var CORTES = [0, .1, .33, .58, .8];
   var leyendas = $('.leyendas', rec);
   T.escenas.forEach(function (e, i) {
     var div = el('div', { class: 'leyenda', 'data-i': i });
@@ -199,51 +199,78 @@
   }
 
   var activa = -1;
-  function pintar(p) {
-    // escena 1: acercamiento y planta
-    var z = S.imagenes.aerea.zoom || 1;
-    var flat = suave(tramo(p, .36, .44));
-    capas.aerea.style.transform = 'scale(' + (1 + (z - 1) * suave(tramo(p, .06, .36))) + ')';
-    capas.aerea.style.opacity = String(1 - tramo(p, .42, .5));
-    dibujar(pa.lote, suave(tramo(p, .1, .26)));
-    dibujar(pa.planta, suave(tramo(p, .2, .32)));
-    dibujar(pa.cota, suave(tramo(p, .26, .34)));
-    pa.g.setAttribute('transform', 'translate(0 ' + (pa.base * flat) + ') scale(1 ' + (1 - flat) + ')');
+  // Ventana por la que se entra al interior (config: edificio.entrarPor)
+  var ventanaEntrada = (function () {
+    var e = E.entrarPor || {}, P = pisosY(), xs = cortesX();
+    var u = S.unidades.filter(function (x) { return x.piso === e.piso && x.unidad === e.unidad; })[0] ||
+      S.unidades.filter(function (x) { return x.estado === 'disponible'; }).sort(function (a, b) { return Math.abs(a.piso - E.pisos / 2) - Math.abs(b.piso - E.pisos / 2); })[0] || S.unidades[0];
+    var c = Math.max(0, E.columnas.indexOf(u.unidad));
+    var x0 = xs[c] + 1.5, x1 = xs[c + 1] - 1.5, y0 = P.ys[u.piso] + P.paso * .12, y1 = P.ys[u.piso - 1] - P.paso * .2;
+    return { x0: x0, x1: x1, y0: y0, y1: y1, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+  })();
+  var lavado = el('div', { class: 'capa capa--lavado', 'aria-hidden': 'true' });
+  capas.aerea.after(lavado);
+  capas.fachada.style.transformOrigin = ventanaEntrada.cx + '% ' + ventanaEntrada.cy + '%';
+  var imgFach = capas.fachada.querySelector('img');
+  function mezcla(a, b, t) { return a + (b - a) * t; }
+  function suaveDoble(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
 
-    // escena 2: el plano se levanta
-    var vis = tramo(p, .42, .46);
-    capas.fachada.style.opacity = String(vis);
-    var subir = tramo(p, .44, .58);
-    var base = E.abajo * Y;
+  function pintar(p) {
+    // escena 1: acercamiento a la aérea y planta del lote
+    var z = S.imagenes.aerea.zoom || 1;
+    capas.aerea.style.transform = 'scale(' + (1 + (z - 1) * suaveDoble(tramo(p, 0, .46))) + ')';
+    capas.aerea.style.opacity = p > .64 ? '0' : '1';
+    dibujar(pa.lote, suave(tramo(p, .08, .24)));
+    dibujar(pa.planta, suave(tramo(p, .17, .3)));
+    dibujar(pa.cota, suave(tramo(p, .23, .32)));
+    var flat = suaveDoble(tramo(p, .36, .45));
+    pa.g.setAttribute('transform', 'translate(0 ' + (pa.base * flat) + ') scale(1 ' + (1 - flat) + ')');
+    pa.g.style.opacity = String(1 - tramo(p, .43, .46));
+    // la foto queda como fantasma bajo el papel mientras se arma el plano
+    lavado.style.opacity = String(.8 * suaveDoble(tramo(p, .32, .44)));
+
+    // escena 2: el plano se levanta y la fachada aparece debajo
+    capas.fachada.style.opacity = String(tramo(p, .41, .44));
+    var subir = tramo(p, .43, .58), base = E.abajo * Y;
     pf.lineas.forEach(function (g, i) {
-      var t = suave(clamp(subir * pf.lineas.length - i * .55, 0, 1) );
-      var yy = base + (pf.ys[i] * Y - base) * t;
-      g.setAttribute('transform', 'translate(0 ' + yy + ')');
+      var t = suaveDoble(clamp(subir * (pf.lineas.length * .62) - i * .5, 0, 1));
+      g.setAttribute('transform', 'translate(0 ' + (base + (pf.ys[i] * Y - base) * t) + ')');
       g.style.opacity = i === 0 || t > 0 ? '1' : '0';
       dibujar(g, 1);
     });
-    dibujar(pf.pb, tramo(p, .44, .48));
-    var alto = suave(subir);
+    dibujar(pf.pb, suave(tramo(p, .43, .48)));
+    var alto = suaveDoble(subir);
     pf.verticales.forEach(function (g) {
       g.setAttribute('transform', 'translate(0 ' + base + ') scale(1 ' + alto + ') translate(0 ' + (-base) + ')');
       dibujar(g, alto > 0 ? 1 : 0);
     });
-    capas.fachada.querySelector('img').style.opacity = String(tramo(p, .52, .62));
-    sFach.style.opacity = String(1 - .55 * tramo(p, .62, .7));
+    var foto = suaveDoble(tramo(p, .5, .63));
+    imgFach.style.opacity = String(foto);
+    imgFach.style.transform = 'scale(' + mezcla(1.04, 1, foto) + ')';
+    var trazos = 1 - .6 * tramo(p, .6, .68) - .4 * tramo(p, .72, .78);
+    pf.lineas.concat(pf.verticales, [pf.pb]).forEach(function (g) { g.style.opacity = g.style.opacity === '0' ? '0' : String(trazos); });
 
     // escena 3: se prenden las ventanas
-    var luz = tramo(p, .6, .74), on = 0, total = pf.ventanas.filter(function (v) { return v.on; }).length;
+    var luz = tramo(p, .58, .7), on = 0, total = pf.ventanas.filter(function (v) { return v.on; }).length;
     pf.ventanas.forEach(function (v) {
       if (!v.on) return;
       var t = clamp(luz * total - on, 0, 1); on++;
-      v.r.setAttribute('opacity', String(.85 * suave(t)));
+      v.r.setAttribute('opacity', String(.85 * suave(t) * (1 - tramo(p, .84, .9))));
     });
 
-    // escena 4: adentro
-    var zi = S.imagenes.interior.zoom || 1, ti = tramo(p, .78, .84);
-    capas.interior.style.opacity = String(ti);
-    capas.interior.style.transform = 'scale(' + (1 + (zi - 1) * suave(tramo(p, .78, 1))) + ')';
-    capas.interior.style.filter = 'brightness(' + (0.9 + 0.1 * tramo(p, .82, 1)) + ')';
+    // escena 4: la cámara se acerca a una ventana encendida y entra por ella
+    var V = ventanaEntrada, zv = Math.min(2.6, 72 / (V.x1 - V.x0));
+    var acerca = suaveDoble(tramo(p, .7, .84)), s = mezcla(1, zv, acerca);
+    var dx = (50 - V.cx) * acerca, dy = (50 - V.cy) * acerca;
+    capas.fachada.style.transform = 'translate(' + dx + '%, ' + dy + '%) scale(' + s + ')';
+    var abre = suaveDoble(tramo(p, .78, .9));
+    function enMarco(v, o, d) { return o + d + (v - o) * s; }
+    var t0 = enMarco(V.y0, V.cy, dy), b0 = enMarco(V.y1, V.cy, dy), l0 = enMarco(V.x0, V.cx, dx), r0 = enMarco(V.x1, V.cx, dx);
+    capas.interior.style.opacity = p > .78 ? '1' : '0';
+    capas.interior.style.clipPath = 'inset(' + mezcla(t0, 0, abre) + '% ' + mezcla(100 - r0, 0, abre) + '% ' + mezcla(100 - b0, 0, abre) + '% ' + mezcla(l0, 0, abre) + '%)';
+    var zi = S.imagenes.interior.zoom || 1;
+    capas.interior.style.transform = 'scale(' + (mezcla(1.18, 1, abre) + (zi - 1) * suave(tramo(p, .88, 1))) + ')';
+    capas.interior.style.filter = 'brightness(' + (0.92 + 0.08 * tramo(p, .86, 1)) + ')';
 
     // leyendas y cota
     var i = 0; for (var k = 0; k < CORTES.length; k++) if (p >= CORTES[k]) i = k;
@@ -255,15 +282,24 @@
     lleno.style.width = (p * 100) + '%';
   }
 
-  var pendiente = false;
+  // El recorrido sigue al scroll con inercia, para que no salte con cada tirón del dedo.
+  var actual = null, objetivo = 0, ultimo = 0, corriendo = false;
+  function medir() {
+    var r = pista.getBoundingClientRect(), total = pista.offsetHeight - innerHeight;
+    return clamp(-r.top / total, 0, 1);
+  }
+  function paso(ts) {
+    var dt = ultimo ? Math.min(64, ts - ultimo) : 16; ultimo = ts;
+    if (actual === null || Math.abs(objetivo - actual) > .25) actual = objetivo;
+    else actual += (objetivo - actual) * (1 - Math.exp(-dt / 110));
+    if (Math.abs(objetivo - actual) < .0004) actual = objetivo;
+    pintar(actual);
+    if (actual !== objetivo) requestAnimationFrame(paso); else { corriendo = false; ultimo = 0; }
+  }
   function alScroll() {
-    if (pendiente || rec.classList.contains('es-estatico')) return;
-    pendiente = true;
-    requestAnimationFrame(function () {
-      pendiente = false;
-      var r = pista.getBoundingClientRect(), total = pista.offsetHeight - innerHeight;
-      pintar(clamp(-r.top / total, 0, 1));
-    });
+    if (rec.classList.contains('es-estatico')) return;
+    objetivo = medir();
+    if (!corriendo) { corriendo = true; requestAnimationFrame(paso); }
   }
 
   /* Recorrido quieto: para "reducir movimiento" o si ya se salteó */

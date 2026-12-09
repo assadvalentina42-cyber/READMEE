@@ -98,6 +98,7 @@ window.SITIO = {
     cortes: [50],             // dónde termina una unidad y empieza la otra (en %)
     columnas: ['A', 'B'],     // nombres de las unidades por piso, de izquierda a derecha
     pisos: 7,
+    entrarPor: { piso: 4, unidad: 'A' },   // ventana encendida por la que el recorrido entra al interior
     ubicacion: { x: 47, y: 36 }  // dónde está el edificio en el mapa del barrio
   },
 

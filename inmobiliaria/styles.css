@@ -105,7 +105,9 @@ a { color: inherit; text-underline-offset: .2em; }
 .capa--aerea { transform-origin: 52% 55%; }
 .capa--fachada { opacity: 0; }
 .capa--fachada > img { opacity: 0; }
-.capa--interior { opacity: 0; }
+.capa--interior { opacity: 0; will-change: transform, clip-path; }
+.capa--lavado { background: var(--piedra); opacity: 0; }
+.capa--fachada > img { will-change: transform, opacity; }
 
 .boton-saltear {
   position: absolute; top: max(.75rem, env(safe-area-inset-top)); right: .75rem; z-index: 3;
