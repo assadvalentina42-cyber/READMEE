@@ -46,7 +46,7 @@ Reglas para las tres fotos: misma hora dorada con el sol entrando desde la derec
 **Dónde llegan los efectos** (en % desde arriba a la izquierda):
 
 - **Aérea:** toma cenital o casi cenital. El acercamiento se ancla en (52, 55) y amplía hasta 1,3×. El lote tiene que caer en x 38–66, y 42–68, y su contorno exacto se ajusta en `lote`.
-- **Fachada:** de frente y con las verticales rectas, ventanas apagadas. El edificio va en x 18–82, y 10–94. Los pisos van de y 12 a y 84 (9 % cada uno) y la planta baja de 84 a 94. Las zonas tocables se ajustan en `edificio`.
+- **Fachada:** de frente y con las verticales rectas, ventanas apagadas. La guía muestra 8 pisos, pero sirve cualquier cantidad: ajustá `edificio.pisos`, los bordes y las unidades a tu foto con `?calibrar`. La foto actual tiene 7 pisos (y 10–86 %) y planta baja hasta 97 %.
 - **Interior:** ventanal en x 58–92, y 18–70. El acercamiento se ancla en (72, 42) y amplía hasta 1,12×.
 
 ### Ajustar las zonas a tu foto

@@ -52,7 +52,7 @@ window.SITIO = {
     escenas: [
       { titulo: '', texto: 'Departamentos que miran al atardecer, en un barrio con escuelas y plazas a pocas cuadras.' },
       { titulo: 'Desde arriba', texto: 'Así se apoya en la manzana: el lote, la planta y la luz de la tarde.' },
-      { titulo: 'El plano se levanta', texto: 'Cada línea, un piso. Ocho niveles sobre la planta baja.' },
+      { titulo: 'El plano se levanta', texto: 'Cada línea, un piso. Siete niveles sobre la planta baja.' },
       { titulo: 'Se prenden las ventanas', texto: 'Las que se encienden están disponibles. Abajo podés tocarlas una por una.' },
       { titulo: 'Adentro', texto: 'Un departamento tipo cuando entra el sol de la tarde.' }
     ],
@@ -78,26 +78,26 @@ window.SITIO = {
      foco: punto que queda quieto al acercarse, en % desde arriba a la izquierda.
      zoom: cuánto se acerca (1 = nada). */
   imagenes: {
-    aerea:    { src: 'assets/aerea.webp',    chica: 'assets/aerea-1200.webp',    reemplazo: 'assets/reemplazo-aerea.svg',    alt: 'Vista aérea del lote al atardecer', foco: { x: 52, y: 55 }, zoom: 1.3 },
+    aerea:    { src: 'assets/aerea.webp',    chica: 'assets/aerea-1200.webp',    reemplazo: 'assets/reemplazo-aerea.svg',    alt: 'Vista aérea del edificio y su jardín al atardecer', foco: { x: 50, y: 42 }, zoom: 1.25 },
     fachada:  { src: 'assets/fachada.webp',  chica: 'assets/fachada-1200.webp',  reemplazo: 'assets/reemplazo-fachada.svg',  alt: 'Fachada del edificio al atardecer', foco: { x: 50, y: 50 }, zoom: 1 },
-    interior: { src: 'assets/interior.webp', chica: 'assets/interior-1200.webp', reemplazo: 'assets/reemplazo-interior.svg', alt: 'Living de un departamento con luz de atardecer', foco: { x: 72, y: 42 }, zoom: 1.12 }
+    interior: { src: 'assets/interior.webp', chica: null, reemplazo: 'assets/reemplazo-interior.svg', alt: 'Living de un departamento con luz de atardecer', foco: { x: 70, y: 45 }, zoom: 1.12 }
   },
 
   /* Contorno del lote sobre la vista aérea, en % (x, y = esquina superior izquierda). */
-  lote: { x: 40, y: 45, w: 24, h: 20 },
+  lote: { x: 21, y: 12.5, w: 59, h: 66 },
 
   /* ---------- Edificio: zonas tocables sobre la fachada ----------
      Medidas en % de la imagen de fachada. Abrí la página con ?calibrar
      al final de la dirección para ver una grilla y ajustar estos números. */
   edificio: {
-    arriba: 12,               // borde superior del último piso
-    abajo: 84,                // borde inferior del 1.er piso (arriba de la planta baja)
-    plantaBaja: 94,           // borde inferior de la planta baja
-    izquierda: 20,
-    derecha: 80,
+    arriba: 10,               // borde superior del último piso
+    abajo: 86,                // borde inferior del 1.er piso (arriba de la planta baja)
+    plantaBaja: 97,           // borde inferior de la planta baja
+    izquierda: 7.5,
+    derecha: 92.5,
     cortes: [50],             // dónde termina una unidad y empieza la otra (en %)
     columnas: ['A', 'B'],     // nombres de las unidades por piso, de izquierda a derecha
-    pisos: 8,
+    pisos: 7,
     ubicacion: { x: 47, y: 36 }  // dónde está el edificio en el mapa del barrio
   },
 
@@ -117,9 +117,7 @@ window.SITIO = {
     { piso: 6, unidad: 'A', ambientes: 4, dormitorios: 3, m2: 82, precio: 154000, estado: 'disponible', orientacion: 'Contrafrente', extras: ['balcón', 'cochera', 'mascotas'] },
     { piso: 6, unidad: 'B', ambientes: 3, dormitorios: 2, m2: 58, precio: 111000, estado: 'reservado',  orientacion: 'Frente',       extras: ['balcón'] },
     { piso: 7, unidad: 'A', ambientes: 4, dormitorios: 3, m2: 86, precio: 162000, estado: 'disponible', orientacion: 'Contrafrente', extras: ['balcón', 'cochera'] },
-    { piso: 7, unidad: 'B', ambientes: 3, dormitorios: 2, m2: 58, precio: 113000, estado: 'disponible', orientacion: 'Frente',       extras: ['balcón'] },
-    { piso: 8, unidad: 'A', ambientes: 5, dormitorios: 3, m2: 104, precio: 198000, estado: 'reservado', orientacion: 'Contrafrente', extras: ['terraza', 'cochera'] },
-    { piso: 8, unidad: 'B', ambientes: 3, dormitorios: 2, m2: 64, precio: 124000, estado: 'disponible', orientacion: 'Frente',       extras: ['terraza'] }
+    { piso: 7, unidad: 'B', ambientes: 3, dormitorios: 2, m2: 58, precio: 113000, estado: 'disponible', orientacion: 'Frente',       extras: ['balcón'] }
   ],
 
   /* ---------- Otras propiedades del barrio (EJEMPLO) ----------
