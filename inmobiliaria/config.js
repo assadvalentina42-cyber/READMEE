@@ -80,7 +80,37 @@ window.SITIO = {
   imagenes: {
     aerea:    { src: 'assets/aerea.webp',    chica: 'assets/aerea-1200.webp',    reemplazo: 'assets/reemplazo-aerea.svg',    alt: 'Vista aérea del edificio y su jardín al atardecer', foco: { x: 50, y: 42 }, zoom: 1.25 },
     fachada:  { src: 'assets/fachada.webp',  chica: 'assets/fachada-1200.webp',  reemplazo: 'assets/reemplazo-fachada.svg',  alt: 'Fachada del edificio al atardecer', foco: { x: 50, y: 50 }, zoom: 1 },
-    interior: { src: 'assets/interior.webp', chica: null, reemplazo: 'assets/reemplazo-interior.svg', alt: 'Living de un departamento con luz de atardecer', foco: { x: 70, y: 45 }, zoom: 1.12 }
+    // El interior es el primer ambiente de `departamento` (más abajo).
+  },
+
+  /* ---------- Recorrido por adentro del departamento ----------
+     Se entra por la ventana de edificio.entrarPor y se recorren los ambientes en este orden.
+     foto: archivo 4:5 en assets/ (null = el ambiente se dibuja en el plano pero no tiene foto).
+     paso: rectángulo de la foto (en %) desde donde se abre el ambiente siguiente.
+     foco: en el último ambiente, hacia dónde se acerca la cámara.
+     plano: posición del ambiente en el plano chico (grilla de 100 × 68).
+     m2: aproximados, DE EJEMPLO. */
+  departamento: {
+    titulo: 'El departamento',
+    saltear: 'Saltear el departamento',
+    consultar: 'Consultar por este departamento',
+    sinFoto: 'sin foto',
+    ambientes: [
+      { id: 'living',    nombre: 'Living',               m2: 18, foto: 'assets/interior.webp',       texto: 'Ventanal de piso a techo hacia el balcón, con la luz de la tarde.',
+        paso: { x: 10, y: 19, w: 17, h: 39 }, plano: { x: 0, y: 28, w: 44, h: 30 } },
+      { id: 'comedor',   nombre: 'Comedor y cocina',     m2: 17, foto: 'assets/comedor-cocina.webp', texto: 'Cocina integrada con isla, abierta al comedor.',
+        paso: { x: 42, y: 35, w: 30, h: 19 }, plano: { x: 44, y: 28, w: 56, h: 30 } },
+      { id: 'principal', nombre: 'Dormitorio principal', m2: 14, foto: 'assets/dormitorio.webp',     texto: 'Ventanal con salida al balcón.',
+        paso: { x: 12, y: 16, w: 37, h: 36 }, plano: { x: 62, y: 0, w: 38, h: 28 } },
+      { id: 'dorm2',     nombre: 'Dormitorio 2',         m2: 10, foto: null,                         texto: '',
+        plano: { x: 0, y: 0, w: 24, h: 28 } },
+      { id: 'dorm3',     nombre: 'Dormitorio 3',         m2: 9,  foto: null,                         texto: '',
+        plano: { x: 24, y: 0, w: 22, h: 28 } },
+      { id: 'bano',      nombre: 'Baño',                 m2: 6,  foto: 'assets/bano.webp',           texto: 'Doble bacha, ducha con mampara y bañera.',
+        paso: { x: 61, y: 11, w: 19, h: 71 }, plano: { x: 46, y: 0, w: 16, h: 28 } },
+      { id: 'balcon',    nombre: 'Balcón',               m2: 8,  foto: 'assets/balcon.webp',         texto: 'Vista abierta a la ciudad al atardecer.',
+        foco: { x: 80, y: 48 }, plano: { x: 0, y: 58, w: 52, h: 10 } }
+    ]
   },
 
   /* Contorno del lote sobre la vista aérea, en % (x, y = esquina superior izquierda). */
