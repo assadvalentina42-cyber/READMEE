@@ -101,8 +101,6 @@ p { margin: 0; text-wrap: pretty; }
   .recorrido__escenario { flex-direction: row-reverse; align-items: stretch; }
   .recorrido__visor { flex: 1 1 auto; width: auto; margin: 0; display: grid; place-items: center; background: var(--ciruela-clara); }
   .marco { height: min(92svh, 56vw); }
-  .boton-saltear { top: 1rem; right: 1rem; }
-  .recorrido__visor .boton-saltear { position: absolute; }
   .recorrido__texto { flex: 0 0 min(30rem, 42vw); padding: 2.5rem var(--margen) 2.5rem 3rem; }
   .leyenda h2 { font-size: clamp(2.6rem, 1rem + 3.6vw, 4.2rem); }
   .marca__nombre { font-size: clamp(5rem, 2rem + 8vw, 8rem); }
@@ -178,7 +176,8 @@ p { margin: 0; text-wrap: pretty; }
 .chip[aria-pressed="true"] .chip__tilde { display: block; }
 .chip[aria-pressed="true"] .chip__punto { box-shadow: 0 0 0 1.5px var(--sel-fg); }
 
-.reserva { display: grid; gap: 1.5rem; }
+.reserva { display: grid; gap: 1.5rem; margin-top: 1.75rem; }
+.hoja .reserva { margin-top: .5rem; }
 .reserva__paso h3 { font-size: 1.5rem; display: flex; align-items: baseline; gap: .6rem; margin-bottom: .75rem; }
 .reserva__paso h3 .etq { color: var(--suave); }
 .reserva.pide-servicio .reserva__paso[data-paso="1"] h3 { text-decoration: underline wavy var(--ciruela); text-decoration-thickness: 1.5px; text-underline-offset: .25em; }
@@ -209,7 +208,7 @@ html.hoja-abierta { overflow: hidden; }
 .estilistas { display: grid; gap: 2rem; margin-top: 2rem; }
 .estilista { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.1rem; padding-top: 1.5rem; border-top: 1px solid rgba(241, 233, 239, .28); align-items: start; }
 .estilista__foto { --c: var(--servicio); position: relative; aspect-ratio: 4 / 5; background-size: cover; background-position: center; background-color: var(--algodon-sombra); }
-.estilista__foto::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: .5rem; background: repeating-linear-gradient(180deg, var(--c) 0 .3rem, transparent .3rem .6rem); border-right: 1.5px solid var(--c); }
+.estilista__guarda { position: absolute; left: 0; right: 0; bottom: 0; height: .6rem; background: repeating-linear-gradient(90deg, var(--c) 0 .3rem, var(--ciruela) .3rem .6rem); }
 .estilista h3 { font-size: clamp(1.7rem, 1rem + 3vw, 2.4rem); }
 .estilista .rol { margin-top: .35rem; color: var(--claro-suave); }
 .estilista p.texto { margin-top: .7rem; max-width: 34ch; color: var(--claro-suave); }

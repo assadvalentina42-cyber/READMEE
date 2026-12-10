@@ -61,3 +61,4 @@ If the first scene has no `arrival` video, the preloader countdown is skipped an
 ## Otras plantillas
 
 - [`inmobiliaria/`](inmobiliaria/README.md): inmobiliaria con un edificio destacado. Tiene recorrido por scroll, fachada tocable, mapa y lista sincronizados, buscador escrito, favoritos y consulta por WhatsApp. Se personaliza desde `inmobiliaria/config.js`.
+- [`estetica/`](estetica/README.md): salón de estética y peluquería. Tiene recorrido por scroll (entrada, espejos que se encienden, sillón, productos), servicios con antes y después, hebras que cambian de color según el servicio, perfiles de estilistas y reserva en dos toques por WhatsApp. Se personaliza desde `estetica/config.js`.

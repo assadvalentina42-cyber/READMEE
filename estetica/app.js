@@ -303,7 +303,7 @@
   S.estilistas.forEach(function (e) {
     var a = h('article', { class: 'estilista' });
     var primero = porId[e.servicios[0]];
-    a.innerHTML = '<div class="estilista__foto" role="img" aria-label="' + esc(T('fotoDe', 'Foto de ejemplo de')) + ' ' + esc(e.nombre) + '"></div><div><h3>' + esc(e.nombre) + '</h3><p class="rol">' + esc(e.rol) + '</p><p class="texto">' + esc(e.texto) + '</p><p class="dias-txt etq">' + esc(T('atiende', 'atiende')) + ' ' + esc(e.dias) + '</p><div class="chips"></div></div>';
+    a.innerHTML = '<div class="estilista__foto" role="img" aria-label="' + esc(T('fotoDe', 'Foto de ejemplo de')) + ' ' + esc(e.nombre) + '"><span class="estilista__guarda" aria-hidden="true"></span></div><div><h3>' + esc(e.nombre) + '</h3><p class="rol">' + esc(e.rol) + '</p><p class="texto">' + esc(e.texto) + '</p><p class="dias-txt etq">' + esc(T('atiende', 'atiende')) + ' ' + esc(e.dias) + '</p><div class="chips"></div></div>';
     var foto = $('.estilista__foto', a);
     if (primero) foto.style.setProperty('--c', primero.color);
     fondo(foto, e.foto || S.imagenes.estilista.reemplazo, S.imagenes.estilista.reemplazo);
@@ -315,7 +315,7 @@
   /* ---------- Cierre ---------- */
   (function () {
     var c = $('.cierre'), filasH = '';
-    Object.keys(S.horarios.dias).sort(function (a, b) { return ((a + 6) % 7) - ((b + 6) % 7); }).forEach(function (k) {
+    Object.keys(S.horarios.dias).sort(function (a, b) { return ((+a + 6) % 7) - ((+b + 6) % 7); }).forEach(function (k) {
       var d = S.horarios.dias[k], nombre = new Date(2024, 0, 7 + (+k)).toLocaleDateString(loc, { weekday: 'long' });
       filasH += '<dt>' + esc(nombre) + '</dt><dd>' + esc(d.abre) + ' – ' + esc(d.cierra) + '</dd>';
     });
@@ -330,12 +330,18 @@
   var CLAVES = { entrada: ['entrada'], espejos: ['apagados', 'encendidos'], sillon: ['sillon'], productos: ['productos'] };
   var E = [0, .2, .45, .7, 1], OBJ = [.012, .405, .6, .985];
 
+  function brillo(z) {
+    function g(cx, cy, rx, ry, a) { return 'radial-gradient(ellipse ' + rx + '% ' + ry + '% at ' + cx + '% ' + cy + '%, rgba(255,240,200,' + a + ') 0%, rgba(255,230,176,' + (a * .4) + ') 50%, rgba(255,226,170,0) 100%)'; }
+    var cy = z.y + z.h * .6;
+    return [g(z.x + z.w * .12, cy, z.w * .3, z.h * .5, .8), g(z.x + z.w * .88, cy, z.w * .3, z.h * .5, .8), g(z.x + z.w / 2, z.y + z.h * .5, z.w * .5, z.h * .55, .18)].join(',');
+  }
   L.enc = S.espejos.map(function (z) {
     var d = h('div', { class: 'capa capa--encendidos' });
     d.style.clipPath = 'inset(' + z.y + '% ' + (100 - z.x - z.w) + '% ' + (100 - z.y - z.h) + '% ' + z.x + '% round 1.2%)';
     d.style.opacity = 0;
     marco.insertBefore(d, L.sillon);
-    ponerImagen(d, 'encendidos');
+    if (S.espejosBrillo) { d.style.clipPath = 'none'; d.style.backgroundImage = brillo(z); d.style.mixBlendMode = 'screen'; }
+    else ponerImagen(d, 'encendidos');
     return d;
   });
   ponerImagen(L.entrada, 'entrada'); ponerImagen(L.apagados, 'apagados'); ponerImagen(L.sillon, 'sillon'); ponerImagen(L.productos, 'productos');
@@ -343,7 +349,7 @@
   L.sillon.style.transformOrigin = imgs.sillon.foco.x + '% ' + imgs.sillon.foco.y + '%';
   var pv = $('.pliegue--v', marco), ph = $('.pliegue--h', marco);
 
-  var hebrasMarco = new Hebras($('.hebras--marco', marco), { n: 6, gap: 3.6, amp: 2.6, freq: 1.1, vel: .8, A: [104, 47], B: [50, 54] });
+  var hebrasMarco = new Hebras($('.hebras--marco', marco), { n: 6, gap: 3.4, amp: 4.2, freq: 1.0, vel: .8, grosor: 1.7, A: [104, 47], B: [50, 54] });
   var G2 = { A: [104, 47], B: [50, 54] }, G3 = { A: [104, 26], B: [-4, 82] };
 
   function rectPuerta(z) {
@@ -460,7 +466,9 @@
     estatico._boton = bt;
     escenas.forEach(function (e, i) {
       var f = h('div', { class: 'estatico__escena' }), m = h('div', { class: 'estatico__marco', role: 'img', 'aria-label': e.corto }), tx = h('div');
-      ponerImagen(m, e.imagen);
+      var brillo = S.espejosBrillo && e.imagen === 'encendidos';
+      ponerImagen(m, brillo ? 'apagados' : e.imagen);
+      if (brillo) { m.style.position = 'relative'; S.espejos.forEach(function (z) { var g = h('div'); g.style.cssText = 'position:absolute;inset:0;mix-blend-mode:screen;background-image:' + brillo(z); m.appendChild(g); }); }
       if (i === 0) tx.innerHTML = '<h1 class="marca__nombre">' + esc(S.marca.nombre) + '</h1><p>' + esc(S.marca.bajada) + '</p><p class="etq" style="margin-top:.4rem">' + esc(e.texto) + '</p>';
       else tx.innerHTML = '<h2>' + esc(e.titulo) + '</h2><p>' + esc(e.texto) + '</p>';
       tx.appendChild(h('p', { class: 'nota-imagen', 'data-falta': (CLAVES[e.id] || []).join(' '), hidden: '' }));

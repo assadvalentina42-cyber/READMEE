@@ -75,7 +75,7 @@ window.SITIO = {
     destacados: ['color', 'balayage', 'hidratacion'], // servicios que se ofrecen en la última escena
     escenas: [
       { id: 'entrada',  corto: 'entrada',  imagen: 'entrada',  titulo: null, texto: 'peluquería y estética · datos de ejemplo' },
-      { id: 'espejos',  corto: 'espejos',  imagen: 'encendidos',  titulo: 'la luz justa para ver el resultado', texto: 'Tres puestos con luz pareja, para que el color se vea como es.' },
+      { id: 'espejos',  corto: 'espejos',  imagen: 'encendidos',  titulo: 'la luz justa para ver el resultado', texto: 'Dos puestos con luz pareja, para que el color se vea como es.' },
       { id: 'sillon',   corto: 'sillón',   imagen: 'sillon',   titulo: 'un sillón, una persona, sin apuro', texto: 'Cada turno es de una sola clienta, con el tiempo que lleva.' },
       { id: 'productos', corto: 'productos', imagen: 'productos', titulo: 'elegí un servicio', texto: 'Tocá uno y mirá cómo cambian las hebras.' },
     ],
@@ -86,20 +86,22 @@ window.SITIO = {
      Todas 4:5 vertical. */
   imagenes: {
     entrada:   { src: 'assets/entrada.webp', chica: 'assets/entrada-1200.webp', reemplazo: 'assets/reemplazo-entrada.svg',
-                 puerta: { x: 35, y: 25, w: 30, h: 60 }, foco: { x: 50, y: 55 }, zoom: 1.35 },
+                 puerta: { x: 35, y: 33, w: 30, h: 46 }, foco: { x: 50, y: 55 }, zoom: 1.35 },
     apagados:  { src: 'assets/espejos-apagados.webp',   reemplazo: 'assets/reemplazo-espejos-apagados.svg' },
     encendidos:{ src: 'assets/espejos-encendidos.webp', reemplazo: 'assets/reemplazo-espejos-encendidos.svg' },
-    sillon:    { src: 'assets/sillon.webp',    reemplazo: 'assets/reemplazo-sillon.svg',    foco: { x: 50, y: 60 }, zoom: 1.15 },
+    sillon:    { src: 'assets/sillon.webp',    reemplazo: 'assets/reemplazo-sillon.svg',    foco: { x: 50, y: 65 }, zoom: 1.15 },
     productos: { src: 'assets/productos.webp', reemplazo: 'assets/reemplazo-productos.svg' },
     estilista: { reemplazo: 'assets/reemplazo-estilista.svg' },
   },
 
   /* ---------- Zonas de los espejos (en % desde arriba a la izquierda). Se encienden de a uno, en este orden ---------- */
   espejos: [
-    { x: 10, y: 16, w: 22, h: 42 },
-    { x: 39, y: 16, w: 22, h: 42 },
-    { x: 68, y: 16, w: 22, h: 42 },
+    { x: 16, y: 26, w: 33, h: 35 },
+    { x: 52, y: 26, w: 33, h: 35 },
   ],
+  /* Si tu foto encendida no coincide exacto con la apagada, poné true: los espejos se encienden con un brillo
+     calculado sobre la foto apagada (y espejos-encendidos.webp ya no hace falta). */
+  espejosBrillo: false,
 
   /* ---------- Servicios (8 de ejemplo) ----------
      desde: precio mínimo · duracion: minutos · color: tiñe las hebras, la guarda y la fila elegida
