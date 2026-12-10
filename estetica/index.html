@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hebra · Plantilla de ejemplo para salón de estética y peluquería</title>
+<meta name="claude:search" content="Plantilla de una página para salón de estética y peluquería. Recorrido por scroll (entrada, espejos que se encienden, sillón, productos), servicios con precio desde y duración, antes y después deslizable, perfiles de estilistas y reserva en dos toques por WhatsApp. Lila algodón y ciruela; marca y datos de ejemplo.">
+<meta name="description" content="Plantilla de una página para salones de estética y peluquerías: recorrido por scroll, servicios, antes y después, estilistas y reserva por WhatsApp. Datos de ejemplo.">
+<meta property="og:image" content="assets/compartir.jpg">
+<link rel="preload" href="fonts/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<!-- Toda la personalización está en config.js -->
+<script src="config.js"></script>
+<script>
+  (function () {
+    var c = (window.SITIO && SITIO.colores) || {}, r = document.documentElement.style;
+    var map = { algodon: '--algodon', algodonSombra: '--algodon-sombra', ciruela: '--ciruela', ciruelaClara: '--ciruela-clara', tinta: '--tinta', suave: '--suave', hebra: '--hebra' };
+    for (var k in map) if (c[k]) r.setProperty(map[k], c[k]);
+    if (window.SITIO && SITIO.marca && SITIO.marca.titulo) document.title = SITIO.marca.titulo;
+    document.documentElement.classList.add('js');
+  })();
+</script>
+</head>
+<body>
+<a class="saltar-contenido" href="#servicios">Ir a los servicios</a>
+
+<main>
+  <!-- ===== Recorrido por scroll ===== -->
+  <section id="recorrido" class="recorrido" aria-label="Recorrido por el estudio">
+    <div class="recorrido__pista">
+      <div class="recorrido__escenario">
+        <div class="recorrido__visor">
+          <div class="marco" data-marco>
+            <div class="capa capa--entrada"></div>
+            <div class="capa capa--apagados"></div>
+            <div class="capa capa--sillon"></div>
+            <div class="capa capa--productos"></div>
+            <canvas class="hebras hebras--marco" aria-hidden="true"></canvas>
+            <div class="pliegue pliegue--v" aria-hidden="true"></div>
+            <div class="pliegue pliegue--h" aria-hidden="true"></div>
+          </div>
+          <button class="boton-saltear" type="button" data-saltear></button>
+        </div>
+        <div class="recorrido__texto">
+          <div class="leyendas" aria-live="polite"></div>
+          <nav class="escenas" aria-label="Escenas del recorrido"></nav>
+        </div>
+      </div>
+    </div>
+    <div class="recorrido__estatico" hidden></div>
+  </section>
+
+  <!-- ===== Servicios ===== -->
+  <section id="servicios" class="paño" aria-labelledby="servicios-t">
+    <div class="guarda" aria-hidden="true"></div>
+    <div class="paño__cuerpo">
+      <h2 id="servicios-t" data-t="serviciosTitulo"></h2>
+      <p class="bajada" data-t="serviciosBajada"></p>
+      <canvas class="hebras hebras--tira" aria-hidden="true"></canvas>
+      <ul class="servicios"></ul>
+    </div>
+  </section>
+
+  <!-- ===== Estilistas ===== -->
+  <section id="estilistas" class="paño paño--ciruela" aria-labelledby="estilistas-t">
+    <div class="guarda" aria-hidden="true"></div>
+    <div class="paño__cuerpo">
+      <h2 id="estilistas-t" data-t="estilistasTitulo"></h2>
+      <p class="bajada" data-t="estilistasBajada"></p>
+      <div class="estilistas"></div>
+    </div>
+  </section>
+
+  <!-- ===== Reserva ===== -->
+  <section id="reserva" class="paño" aria-labelledby="reserva-t">
+    <div class="guarda" aria-hidden="true"></div>
+    <div class="paño__cuerpo">
+      <h2 id="reserva-t" data-t="reservaTitulo"></h2>
+      <p class="bajada" data-t="reservaBajada"></p>
+      <div class="reserva-inline"></div>
+    </div>
+  </section>
+
+  <!-- ===== Cierre ===== -->
+  <section id="contacto" class="paño paño--ciruela" aria-labelledby="contacto-t">
+    <div class="guarda" aria-hidden="true"></div>
+    <div class="paño__cuerpo">
+      <h2 id="contacto-t" data-t="cierreTitulo"></h2>
+      <div class="cierre"></div>
+      <p class="pie" data-t="pieEjemplo"></p>
+    </div>
+  </section>
+</main>
+
+<button class="reservar-fijo" type="button" aria-haspopup="dialog">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+  <span data-t="reservar"></span>
+</button>
+
+<dialog class="hoja" aria-labelledby="hoja-t">
+  <div class="hoja__cab">
+    <h2 id="hoja-t">reservar</h2>
+    <button class="hoja__cerrar" type="button" aria-label="Cerrar">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div class="hoja__cuerpo"></div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
